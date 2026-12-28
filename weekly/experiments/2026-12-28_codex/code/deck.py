@@ -68,9 +68,16 @@ for i,(cat,title,fact,why,test,source,url) in enumerate(data):
  group('review','50 562 1180 143');bar(65,578,1148,2,ink)
  text(66,628,'建议验证',21,blue,True);text(210,628,test,23,ink)
  text(66,685,source,18,muted);save(n)
+choice=base/'output/picks.txt'
+focus='下周验证计划'
+if choice.exists():
+ import re
+ match=re.match(r'^[^A-Za-z0-9]*([ABC])(?:[^a-zA-Z]|$)',choice.read_text().strip())
+ if not match: raise ValueError('No confirmed editorial choice')
+ focus+='     /     优先测试'+{'A':'手机端文本生成','B':'财务数据核对','C':'会议待办录入'}[match[1]]
 page(8,bg=blue)
 group('action','50 32 1180 655')
-text(68,79,'下周验证计划',24,white,True)
+text(68,79,focus,24,white,True)
 text(65,192,'一次对照试验，算清 AI 节省的工时',52,white,True)
 for j,(s,v) in enumerate([('选任务','挑选 10 项有标准答案的真实任务，去掉敏感数据。'),('作对照','让两组人员分别使用现有工具和 AI，交换任务后再做一轮。'),('记结果','对照总耗时，记录返工和越权次数。')]):
  y=305+j*100;text(70,y,'0'+str(j+1),25,light,True);text(146,y,s,28,white,True);text(335,y,v,24,white)
