@@ -2,7 +2,7 @@ name: Independent paper desk
 on:
   push:
     branches: [experiment/autopilot]
-    paths: ['.github/workflows/autopilot.yml','weekly/experiments/2026-12-29_autopilot/code/research.py']
+    paths: ['.github/workflows/autopilot.yml','weekly/experiments/2026-12-29_autopilot/code/research.py','weekly/experiments/2026-12-29_autopilot/code/ollama.sh']
   workflow_dispatch:
     inputs:
       end:

@@ -6,4 +6,4 @@ export PATH="$RUNNER_TEMP/ollama/bin:$PATH"
 ollama serve >"$RUNNER_TEMP/ollama.log" 2>&1 &
 sleep 4
 ollama pull "$MODEL" >"$RUNNER_TEMP/pull" 2>&1 || ollama pull "$MODEL" >"$RUNNER_TEMP/pull" 2>&1 || { tail -c 500 "$RUNNER_TEMP/pull"; exit 1; }
-ollama show "$MODEL" | head -24
+ollama show "$MODEL" | sed -n '1,24p'
