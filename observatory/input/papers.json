@@ -22,7 +22,8 @@
     "result": "研究者只保留 384 个主成分中最主要的 32 个，策略在 120 次试验中仍成功了 113 次。",
     "why": "它用实际操作检验压缩后还剩多少有用信息。挑选机器人视觉模型时，可以同时比较成功率和计算开销。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "DreamTamer",
@@ -47,7 +48,8 @@
     "result": "在 RoboArena 真实轨迹上，模型识别实际成功案例的召回率达到 90.6%，Ctrl-World 为 72.7%。",
     "why": "只奖励画面相似度，模型可能靠少画机械臂运动拿高分。预测视频是否可信，要看它能否还原动作后果。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "L²WM",
@@ -72,7 +74,8 @@
     "result": "在四个视觉控制基准上，平均规划成功率达到 93.3%，比 LeWM 高 10 个百分点，平均规划速度约为其 9.66 倍。",
     "why": "描述整个场景和描述一次动作造成的变化，需要的信息量可能差很多。这种差异给实时规划留下了加速空间。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "Close Encounters",
@@ -97,7 +100,8 @@
     "result": "与仅用在线强化学习相比，两处接触任务的成功率从 40% 提高到 82%，四处接触任务从 20% 提高到 69%。",
     "why": "单人动作可以帮助训练双人协作，减少采集成对示范的需求。实验使用虚拟人，实物机器人仍需验证。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "Obs2Act",
@@ -122,7 +126,8 @@
     "result": "在三项真实机器人任务中，经过三轮改进，整体成功率比纯文字记忆基线高 40 个百分点。",
     "why": "它把改进落实到可复用的工具上。换用新相机视角或新物体后，还能继续检验这些工具是否有效。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "AlienLab",
@@ -147,7 +152,8 @@
     "result": "研究覆盖 116 个实验室、348 个实例。研究者发现，部分模型会误读图像，声称并未改变的规律也发生了变化。",
     "why": "评分同时检查新实验预测和已有实验证据。这样可以区分偶然猜对与真正找到支持假设的证据。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "Multivac-RSI",
@@ -172,7 +178,8 @@
     "result": "作者展示了科学发现、电脑操作、具身任务等场景中的实验。不同任务采用不同指标，没有统一的提升幅度。",
     "why": "研究者可以固定实验环境，单独比较不同搜索方法。下一步值得检验额外的搜索成本是否换来了更好的结果。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
   },
   {
     "name": "RUA-Arena",
@@ -197,6 +204,111 @@
     "result": "研究者做了 4,410 次试验，比较 7 套系统在 3 个基础模型上的表现。最佳方案在留出测试中成功率达到 68.9%。",
     "why": "换基础模型或限制实际运行时间后，领先方案会改变。选系统时，需要把练习成本和迁移表现放在一起比较。",
     "reviewed": true,
-    "edition": "2026.12.22 — 12.28"
+    "edition": "2026.12.22 — 12.28",
+    "selected": true
+  },
+  {
+    "id": "2612.41291",
+    "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
+    "projectPage": "https://3dgameagentbench.github.io/",
+    "name": "3DGameAgentBench",
+    "topic": "游戏开发评测",
+    "headline": "游戏新需求通过验收，旧功能仍可能失效",
+    "problem": "AI 给游戏增加新功能后，最后一次改动可能符合要求，但之前承诺的操作还能不能用？",
+    "method": "研究者保留每轮仍然生效的需求，交付时把这些旧测试和最后一轮的测试一起跑。",
+    "result": "在能复测旧需求、且通过了末轮测试的 53 个版本中，25 个有旧测试失败，16 个全部通过，12 个未能确定。",
+    "why": "只看最后一次改动，可能高估编程助手的交付质量。纳入旧需求后，排名前两位的方案交换了位置。",
+    "selected": false,
+    "reviewed": true,
+    "edition": "2026.12.22 — 12.28",
+    "figure": [
+      9,
+      6,
+      62,
+      302,
+      533,
+      516
+    ],
+    "sha256": "bd1769dfbd470e5a06284aa0516fa1eec21ca351452ca5152bab36b8b35e6faa"
+  },
+  {
+    "id": "2612.39766",
+    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "githubRepo": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+    "projectPage": "https://website-bench.com/",
+    "name": "WebsiteBench",
+    "topic": "网页开发评测",
+    "headline": "AI 看过网站操作，也可能写不出真正能保存数据的网页",
+    "problem": "仿制个人资料页时，按钮和原站长得一样，很难看出改完昵称、重新打开页面后，信息会不会丢。",
+    "method": "研究者让 AI 从浏览器试用参考站点，再独立写出可运行的版本。隐藏测试分别检查外观、操作和数据能否保留。",
+    "result": "在智能体已经探索过、需要保留操作结果的流程中，仍有 89.7% 没能正确复现。",
+    "why": "评测区分了两类失败。AI 可能没有发现某个功能，也可能试过却没写对。前者需要改进探索流程，后者需要加强功能测试。",
+    "selected": false,
+    "reviewed": true,
+    "edition": "2026.12.22 — 12.28",
+    "figure": [
+      2,
+      1,
+      104,
+      77,
+      508,
+      356
+    ],
+    "sha256": "5dd6fa82f37175b17a12826a15e3e7331add86efd8a0af57e8b1ad26dc34c1f9"
+  },
+  {
+    "id": "2612.37536",
+    "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "githubRepo": null,
+    "projectPage": "https://www.memoraxai.com/",
+    "name": "MemoraX W1",
+    "topic": "长期记忆",
+    "headline": "AI 助手压缩长期记忆，也会损失部分问答能力",
+    "problem": "助手需要记住过去对话中的关键事实。把整段历史存下来开销大，过度精简又会漏掉后面要用的信息。",
+    "method": "研究者训练专门的记忆写入模型，先提高后续回答的质量，再提高对记忆长度的要求，观察两者的取舍。",
+    "result": "在三组内部监测集上，效率版比质量版少用 52.1% 的记忆存储词元，离线问答均分下降 3.13 分。",
+    "why": "节省的是写入记忆的词元，整套系统的费用还取决于检索和回答。这个对照能帮助团队决定压缩到什么程度。",
+    "selected": false,
+    "reviewed": true,
+    "edition": "2026.12.22 — 12.28",
+    "figure": [
+      17,
+      6,
+      65,
+      56,
+      531,
+      272
+    ],
+    "sha256": "da7ca6981a770c86bded6528fa5eb470723fde9f563889ce92a40637b4b15d0a"
+  },
+  {
+    "id": "2612.41450",
+    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "githubRepo": "https://github.com/AgentExams/RSIBench",
+    "projectPage": "https://rsigym.org/",
+    "name": "RSIBench",
+    "topic": "智能体评测",
+    "headline": "智能体修改自己的工具流程后，做新任务未必更好",
+    "problem": "智能体可以根据练习结果修改自己的工具和运行流程。练习题得分提高后，换一批题还能不能进步？",
+    "method": "研究者固定基础模型的参数，让智能体反复修改运行框架，只保留在练习中有提升的版本，再用未见任务验收。",
+    "result": "GPT-5.5 在全部留出任务上提高了 0.55 个百分点，但在科学类留出任务上下降了 8.33 个百分点。",
+    "why": "总分上涨可能掩盖某一类任务的退步。引入自动优化时，最好为不同业务各留一套不参与优化的测试。",
+    "selected": false,
+    "reviewed": true,
+    "edition": "2026.12.22 — 12.28",
+    "figure": [
+      2,
+      1,
+      106,
+      76,
+      506,
+      319
+    ],
+    "sha256": "4debabd7dcf6d03922375e0946e1a71a85cf7846425586f0ad923b54c96efe7b"
   }
 ]

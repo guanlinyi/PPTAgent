@@ -9,8 +9,12 @@ from PIL import Image
 os.chdir(Path(__file__).resolve().parents[1])
 out=Path('output');out.mkdir(exist_ok=True)
 allpapers=json.load(open('input/papers.json'))
-ps=[p for p in allpapers if p.get('reviewed') and all(p.get(f) for f in ['name','title','figure','problem','method','why','result','headline','id'])]
-assert 1<=len(ps)<=8 and len({p['id'] for p in ps})==len(ps)
+from heat import select
+heat=json.load(open('input/heat.json'))
+ps=select(allpapers,heat)
+assert 1<=len(ps)<=12
+nsel=sum(p['selected'] for p in ps)
+nhot=sum(p['hot'] for p in ps)
 period=json.load(open('input/papers.json'))[0]['edition']
 prs=Presentation();prs.slide_width=12192000;prs.slide_height=6858000
 def u(v):return round(v*9525)
@@ -33,32 +37,39 @@ def wrap(s):
    lines.append(current);current='';count=0
   current+=ch;count+=z
  return lines+[current]
-md=['# AI 论文观测站 · '+period,'','以下结果来自论文作者，未经独立复现。','']
+md=['# AI 论文观测站 · '+period,'',f'研究精选 {nsel} 篇 · 社区热门 {nhot} 篇 · 去重后 {len(ps)} 篇。', '',f"热门取自 Hugging Face Daily Papers 本期 {len(heat['metrics'])} 篇候选，票数和评论数均进入前 10% 后按票数取前四。数据为本期快照，研究数据来自作者，未经独立复现。",'']
 for i,p in enumerate(ps):
  page,fig=p['figure'][:2]
  url='https://arxiv.org/abs/'+p['id'];src='https://arxiv.org/pdf/'+p['id']+'#page='+str(page)
  links={'论文 '+p['id']:url,'GitHub':p['githubRepo'],'项目主页':p['projectPage'],f'原图 {fig} · 第 {page} 页':src}
  p['links']={k:v for k,v in links.items() if v}
+ accent='A54806' if p['hot'] else teal
+ badge=p['group']
+ if p['hot']:
+  badge+=f" · {p['votes']} 票 · {p['comments']} 条评论"
+  p['discussion']='https://huggingface.co/papers/'+p['id']
  slide=prs.slides.add_slide(prs.slide_layouts[6])
- txt(47,17,860,32,'AI 论文观测站     /     '+p['topic']+'     /     '+p['name'],20,teal,True)
+ txt(47,17,860,32,p['name']+'     /     '+p['topic']+'     /     '+badge,19,accent,True,p.get('discussion'))
  txt(946,17,300,32,f'{period}      {i+1:02} / {len(ps):02}',18,muted)
  txt(46,56,1180,45,p['headline'],32,ink,True)
  txt(47,107,1180,30,p['title'],18,muted,False,url)
  path=out/(p['id']+'.jpg');a,b=Image.open(path).size;scale=min(630/a,346/b)
  slide.shapes.add_picture(str(path),u(354-a*scale/2),u(332-b*scale/2),u(a*scale),u(b*scale)).click_action.hyperlink.address=src
- md+=['## '+p['name']+' · '+p['headline'],'',p['title'],'']
+ md+=['## '+p['name']+' · '+p['headline'],'',p['title'],'',('['+badge+']('+p['discussion']+')' if p['hot'] else badge),'']
  for key,label,y in [('problem','问题',153),('method','解决方案',314),('result','实验结果',477),('why','值得关注',516)]:
   x=47 if key=='why' else 704
   lines=wrap(p[key]);assert len(lines)<=4
-  txt(x,y,530,30,label,20,teal,True)
+  txt(x,y,530,30,label,20,accent,True)
   txt(x,y+35,545,len(lines)*27,'\n'.join(lines),20)
   md+=[f'**{label}**　'+p[key],'']
- txt(47,656,430,40,'研究数据来自论文作者，未经独立复现。',17,muted)
- for j,(k,v) in enumerate(p['links'].items()):txt([520,754,891,1040][j],656,201,40,k,18,teal,True,v)
+ txt(47,656,460,40,'Hugging Face 本期快照 · 点击查看社区讨论' if p['hot'] else '研究数据来自论文作者，未经独立复现。',17,accent,False,p.get('discussion'))
+ for j,(k,v) in enumerate(p['links'].items()):txt([520,754,891,1040][j],656,201,40,k,18,accent,True,v)
  md+=[' · '.join(f'[{k}]({v})' for k,v in p['links'].items()),'']
 prs.save(out/'papers.pptx')
 (out/'papers.md').write_text('\n'.join(md))
-points=[[375,155,173,102],[455,300,137,259],[321,424,142,473],[425,578,207,620],[599,204,817,102],[674,329,860,261],[547,449,854,469],[630,555,819,620]]
+points=[[403,139,137,71],[293,314,129,282],[454,409,129,397],[406,573,148,644],
+        [589,147,857,71],[710,309,870,282],[578,392,870,397],[607,567,850,644],
+        [363,230,140,178],[659,230,860,178],[315,487,136,524],[683,485,862,524]]
 def b64(file):return base64.b64encode(file.read_bytes()).decode()
 for p in ps:
  p['jpg']='data:image/jpeg;base64,'+b64(out/(p['id']+'.jpg'))
@@ -86,10 +97,11 @@ for angle in [-16,23]:svg.append(f'<ellipse cx="580" cy="340" rx="412" ry="123" 
 svg.append(f'<text x="40" y="53" font-size="25" font-weight="bold">AI 论文观测站</text><text x="1120" y="53" text-anchor="end" font-size="18">{period}</text>')
 for i,(p,(x,y,lx,ly)) in enumerate(zip(ps,points)):
  x+=80;y=round(340+(y-355)*.91);ly=round(340+(ly-355)*.88)
- left=lx<500;lx=232 if left else 928
- svg.append(f'''<path d="M{x} {y}L{lx+35 if left else lx-35} {ly}H{lx}" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="{x}" cy="{y}" r="12" opacity=".34" fill="#4dffce"/><circle cx="{x}" cy="{y}" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-{i*.45}s" cx="{x}" cy="{y}" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="{lx-14 if left else lx+14}" y="{ly+8}" text-anchor="{'end' if left else 'start'}" font-size="22" font-weight="bold">{html.escape(p['name'])}</text>''')
-svg.append(f'<text x="580" y="648" text-anchor="middle" font-size="19" style="fill:#81f4d5">点击进入交互版　·　{len(ps)} 篇精选研究</text></svg>')
+ left=lx<500;lx=255 if left else 904
+ color="#ffb461" if p["hot"] else "#76ffdc"
+ svg.append(f'''<path d="M{x} {y}L{lx+35 if left else lx-35} {ly}H{lx}" stroke="{color}" stroke-width="1.5" fill="none"/>
+ <circle cx="{x}" cy="{y}" r="12" opacity=".34" fill="{color}"/><circle cx="{x}" cy="{y}" r="6" fill="{color}"/>
+ <circle class="pulse" style="animation-delay:-{i*.45}s" cx="{x}" cy="{y}" r="12" fill="none" stroke="{color}" stroke-width="2"/>
+ <text x="{lx-14 if left else lx+14}" y="{ly+8}" text-anchor="{'end' if left else 'start'}" font-size="21" font-weight="bold" style="fill:{color}">{html.escape(p['name'])}</text>''')
+svg.append(f'<text x="580" y="648" text-anchor="middle" font-size="19" style="fill:#81f4d5">●  研究精选 {nsel}　 <tspan style="fill:#ffb461">●  社区热门 {nhot}</tspan>　 <tspan style="fill:white">点击进入交互版</tspan></text></svg>')
 (out/'planet.svg').write_text('\n'.join(svg))

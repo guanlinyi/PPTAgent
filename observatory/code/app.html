@@ -2,25 +2,41 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#eff6ff;background:#060d19;font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif;--mint:#6bf2d2;--line:#203244}button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer}button{background:none;border:1px solid #365065;border-radius:8px;padding:8px 14px;font-size:14px}button:hover,a:hover{color:var(--mint);border-color:var(--mint)}:focus-visible{outline:3px solid #ffe1a2}header,nav,.bar,.links,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:18px 3vw;border-bottom:1px solid var(--line);justify-content:space-between}header strong{font-size:21px;letter-spacing:-.7px}strong i{color:var(--mint);font-style:normal}nav{gap:10px}.main,.main:hover{background:var(--mint);border-color:var(--mint);color:#06251e;font-weight:bold}small,.meta,footer{font-size:14px;color:#99b2c9}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(385px,33vw,540px);max-width:1900px;margin:auto}section{position:relative;min-width:0;padding:26px 2.6vw 12px;background:radial-gradient(ellipse at 52% 51%,#102a47 0,transparent 65%)}.bar,footer{justify-content:space-between}.meta{font:14px ui-monospace,monospace;letter-spacing:1px;color:var(--mint)}h1{font-size:clamp(24px,2.25vw,36px);margin:4px 0 0;letter-spacing:1px}.space{position:relative;aspect-ratio:1000/720;max-height:78vh;margin:0 auto;touch-action:pan-y;cursor:grab}.space:active{cursor:grabbing}canvas,.pinlayer{position:absolute;width:100%;height:100%;inset:0}.pinlayer{pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:1px solid #34546a;color:#e5f6ff;background:#091929e8;border-radius:6px;font-weight:600;padding:6px 10px;white-space:nowrap;font-size:clamp(13px,1.07vw,17px)}.pin[aria-pressed=true]{background:#113738;border-color:var(--mint);color:var(--mint)}.dot{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);background:none;border:none;padding:0;width:36px;height:36px;border-radius:50%}.dot:before,.dot:after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}.dot:after{inset:10px;background:none;border:1px solid var(--mint);animation:ping 2.6s infinite}.dot.active:before{background:white;box-shadow:0 0 14px 5px #fdb95b}.dot.active:after{border-color:#ffd892}@keyframes ping{to{transform:scale(2.35);opacity:0}}.stopped .dot:after{animation:none}aside{border-left:1px solid var(--line);padding:28px clamp(20px,2.3vw,36px);background:#0b1624;max-height:calc(100dvh - 78px);overflow:auto;scrollbar-color:#2b4559 #0b1624}h2{font-size:30px;line-height:1.25;margin:12px 0 4px}h3{font-size:16px;margin:18px 0 4px;color:var(--mint)}p{margin:0;color:#dae6f2}.en{display:block;font-size:14px;color:#a9bfd4;line-height:1.5}aside img{display:block;margin-top:18px;width:100%;border-radius:6px;background:white;padding:5px;cursor:zoom-in}.links{margin-top:20px;border-top:1px solid var(--line);padding:18px 0;color:#86d2fc;font-size:14px}dialog{background:#fff;padding:10px;max-width:94vw;border-radius:8px}dialog::backdrop{background:#000b}dialog img{max-width:90vw;max-height:80vh;display:block}footer{border-top:1px solid var(--line);padding:16px 0}details{margin-top:12px}summary{cursor:pointer;color:#9cd6ff}
 @media(max-width:850px){main{display:block}.space{max-height:none}aside{max-height:none;border:0}section{padding:18px 3vw 5px}.pin{font-size:clamp(12px,2.6vw,16px);padding:4px}header{padding:12px 4vw;gap:7px}nav small{display:none}nav button{font-size:13px;padding:6px 9px}.meta,footer,small{font-size:13px}footer{gap:4px}h2{font-size:26px}}
+
+.key{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.key span{font-weight:600}.cool{color:var(--mint)}.warm{color:#ffb461}
+.pin,.dot{--tone:#76ffdc;color:var(--tone)}.hot{--tone:#ffb461}
+.pin{border-color:color-mix(in srgb,var(--tone) 43%,#061525)}
+.pin[aria-pressed=true]{background:var(--tone);color:#071320;border-color:var(--tone)}
+.dot:before{background:var(--tone);box-shadow:0 0 12px var(--tone)}
+.dot:after,.dot.active:after{border-color:var(--tone)}
+.dot.active:before{background:white;box-shadow:0 0 14px 6px var(--tone)}
+aside.hot{--mint:#ffb461}.heat{font-size:14px;color:var(--mint);display:block;margin-top:14px}
+.space{aspect-ratio:1000 / 720;max-height:none;max-width:105vh}
+@media(max-width:540px){.space{aspect-ratio:1000 / 920}.pin{font-size:clamp(11px,3vw,14px);padding:5px 3px}.dot{width:30px;height:30px}.dot:before{inset:11px}.dot:after{inset:7px}.key{gap:10px}h1{font-size:22px}.bar{gap:5px}.space{margin-top:6px}}
 </style>
 <header><strong>PPT<i>Agent</i>　<small>研究观测站</small></strong><nav><small id="count"></small><button id="md">导出 Markdown</button><button id="ppt" class="main">导出 PPT</button></nav></header>
 <main><section><div class="bar"><div><div class="meta">AI RESEARCH　/　__PERIOD__</div><h1>本周论文星球</h1></div><button id="pause">暂停旋转</button></div>
-<div class="space"><canvas aria-hidden="true"></canvas><div class="pinlayer"></div></div>
+<div class="key"><span class="cool"></span><span class="warm"></span><small>热门按 Hugging Face 票数与评论数筛选</small></div><div class="space"><canvas aria-hidden="true"></canvas><div class="pinlayer"></div></div>
 <footer><span>点击亮点或名称查看论文</span><span>左右拖动旋转星球</span></footer></section><aside aria-live="polite"></aside></main>
 <dialog aria-label="论文原图"><img alt="放大原图，点击关闭"></dialog>
 <script>
 const papers=__PAPERS__, files=__FILES__, $=s=>document.querySelector(s), space=$('.space'), canvas=$('canvas'),ctx=canvas.getContext('2d'),side=$('aside'),dialog=$('dialog');
 $('#count').textContent='导出全部 '+papers.length+' 篇';
+$('.cool').textContent='● 研究精选 '+papers.filter(p=>p.selected).length;
+$('.warm').textContent='● 社区热门 '+papers.filter(p=>p.hot).length;
 function save(ext){const a=document.createElement('a'),data=Uint8Array.from(atob(files[ext]),c=>c.charCodeAt(0));a.href=URL.createObjectURL(new Blob([data],{type:ext=='md'?'text/markdown':'application/vnd.openxmlformats-officedocument.presentationml.presentation'}));a.download='PPTAgent-'+papers.length+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 $('#md').onclick=()=>save('md');$('#ppt').onclick=()=>save('pptx');
 let selected=0,theta=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,last=0;
 const points=__POINTS__;
-const controls=papers.map((p,i)=>['pin','dot'].map((cl,j)=>{let b=document.createElement('button');b.className=cl;b.setAttribute('aria-label',p.name);if(j)b.tabIndex=-1;else b.textContent=p.name;b.onclick=()=>select(i,true);$('.pinlayer').append(b);return b}));
+const controls=papers.map((p,i)=>['pin','dot'].map((cl,j)=>{let b=document.createElement('button');b.className=cl+(p.hot?' hot':'');b.title=p.group+' · '+p.name;b.style.animationDelay=(-i*.3)+'s';b.setAttribute('aria-label',p.name);if(j)b.tabIndex=-1;else b.textContent=p.name;b.onclick=()=>select(i,true);$('.pinlayer').append(b);return b}));
 function select(i,jump){
  selected=i;let p=papers[i];controls.forEach(([a,b],k)=>{a.setAttribute('aria-pressed',k===i);b.classList.toggle('active',k===i)});
  side.innerHTML='<div class="bar"><span class="meta"></span><button id="next">下一篇</button></div><h2></h2><a class="en" target="_blank" rel="noopener"></a><img tabindex="0" role="button"><div class="body"></div><div class="links"></div><small>实验结果来自论文作者，未经独立复现。</small>';
- $('aside .meta').textContent=p.topic+'　'+(i+1)+' / '+papers.length;
+ $('aside .meta').textContent=p.group+' · '+p.topic+'　'+(i+1)+' / '+papers.length;
  $('h2').textContent=p.name;$('.en').textContent=p.title;$('.en').href=Object.values(p.links)[0];
+ side.classList.toggle('hot',p.hot);
+ if(p.hot){let link=document.createElement('a');link.className='heat';link.href=p.discussion;link.target='_blank';link.rel='noopener';link.textContent='Hugging Face 快照 · '+p.votes+' 票 · '+p.comments+' 条评论';$('.en').after(link)}
  let img=$('aside img');img.src=p.jpg;img.alt=p.name+' 论文原图，点击放大';img.onclick=()=>{$('dialog img').src=p.jpg;dialog.showModal()};img.onkeydown=e=>{if(e.key==='Enter')img.click()};dialog.onclick=()=>dialog.close();
  for(const [title,val] of [['研究简介',p.problem+p.method],['值得关注',p.why],['实验结果',p.result]]){let h=document.createElement('h3'),para=document.createElement('p');h.textContent=title;para.textContent=val;$('.body').append(h,para)}
  for(const [name,url] of Object.entries(p.links)){let a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener';$('.links').append(a)}
@@ -37,18 +53,20 @@ function paint(){
  if(canvas.width!==w*2||canvas.height!==h*2){canvas.width=w*2;canvas.height=h*2}
  c.setTransform(w/500,0,0,h/360,0,0);c.clearRect(0,0,1000,720);
  c.fillStyle='#a4d9ff88';for(let [x,y,r] of stars)c.fillRect(x,y,r,r);
+ c.save();if(w<540){c.translate(500,355);c.scale(.84,.658);c.translate(-500,-355)}
  let g=c.createRadialGradient(500,355,85,500,355,338);g.addColorStop(0,'#0d1f33');g.addColorStop(.78,'#17436c');g.addColorStop(.86,'#18577999');g.addColorStop(1,'#08354e00');c.fillStyle=g;c.fillRect(140,0,720,720);
  c.lineWidth=1.1;for(let a of [-.32,.49]){c.beginPath();c.ellipse(500,356,411,134,a,0,Math.PI*2);c.strokeStyle='#67bbf455';c.stroke()}
  let cs=Math.cos(theta),sn=Math.sin(theta);
  for(let [x,y,z,hot] of dust){let dx=x*cs+z*sn,dz=z*cs-x*sn;
  c.fillStyle=dz<0?'#4288c355':hot?'#76f4e8':'#67baff';let r=dz<0?1.15:hot?1.95:1.3;
  c.fillRect(500+(dx*.94-y*.342)*284,355+(dx*.342+y*.94)*284,r,r)}
- controls.forEach(([a,b],i)=>{
+ c.restore();controls.forEach(([a,b],i)=>{
  let [x,y,lx,ly]=points[i],v=(x-500)/280,k=(y-355)/280,r=Math.sqrt(Math.max(0,1-k*k)),angle=Math.asin(Math.max(-1,Math.min(1,v/r)))+.17*Math.sin(theta*2+i*.6);
  x=500+280*r*Math.sin(angle);y+=8*Math.sin(theta*2+i);
- if(w<540)lx=lx<500?165:835;
- a.style.left=lx/10+'%';a.style.top=ly/7.2+'%';b.style.left=x/10+'%';b.style.top=y/7.2+'%';
- c.beginPath();c.moveTo(x,y);c.lineTo(lx<500?lx+111:lx-111,ly);c.lineTo(lx,ly);c.strokeStyle=i===selected?'#ffd18b':'#8deceab0';c.lineWidth=i===selected?2.4:1.4;c.stroke()
+ if(w<540){lx=lx<500?164:836;x=500+(x-500)*.84;y=355+(y-355)*.658}
+ if(w>=540&&w<720)lx=lx<500?155:845;
+ lx=Math.max((a.offsetWidth/2+1)*1000/w,Math.min(1000-(a.offsetWidth/2+1)*1000/w,lx));a.style.left=lx/10+'%';a.style.top=ly/7.2+'%';b.style.left=x/10+'%';b.style.top=y/7.2+'%';
+ c.beginPath();c.moveTo(x,y);c.lineTo(lx<500?lx+111:lx-111,ly);c.lineTo(lx,ly);c.strokeStyle=(papers[i].hot?'#ffb461':'#76ffdc')+(i===selected?'ff':'ad');c.lineWidth=i===selected?2.4:1.4;c.stroke()
  })
 }
 function frame(t){if(!paused&&drag===null&&t-last>33){theta+=Math.min(60,t-last)*.00015;last=t;paint()}requestAnimationFrame(frame)}

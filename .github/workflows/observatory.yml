@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['observatory/code/**', 'observatory/input/papers.json', '.github/workflows/observatory.yml']
+    paths: ['observatory/code/**', 'observatory/input/*.json', '.github/workflows/observatory.yml']
 permissions:
   contents: write
 concurrency:

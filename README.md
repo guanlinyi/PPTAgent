@@ -8,7 +8,9 @@
 
 **[打开交互星球](https://raw.githack.com/guanlinyi/PPTAgent/main/observatory/output/index.html)**　 ·　 [导出 Markdown](https://raw.githubusercontent.com/guanlinyi/PPTAgent/main/observatory/output/papers.md)　 ·　 [下载 PPT](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/papers.pptx)　 ·　 [下载离线 HTML](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/index.html)
 
-点击上图进入交互版，再点击发光的论文节点。在侧栏查看研究介绍、论文原图、实验结果和关注理由。两种导出均包含全部亮点。在线版通过第三方 raw.githack.com 展示本仓库的公开 HTML，离线版无需联网即可阅读和导出。
+**青绿色 · 研究精选**　 **橙色 · 社区热门**
+
+点击上图进入交互版，再点击发光的论文节点。社区热门从同一期 Hugging Face 论文中选取，票数与评论数均排在前 10%，按票数最多取 4 篇。在侧栏查看研究介绍、论文原图、实验结果和关注理由。两种导出均包含两组论文，重复入选只收录一次。在线版通过第三方 raw.githack.com 展示本仓库的公开 HTML，离线版无需联网即可阅读和导出。
 
 [在 GitHub 阅读全部论文摘要](observatory/output/papers.md) · [重新构建观测站](https://github.com/guanlinyi/PPTAgent/actions/workflows/observatory.yml) · [数据与发布说明](observatory/README.md)
 
