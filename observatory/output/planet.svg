@@ -13,36 +13,52 @@
 <ellipse cx="580" cy="340" rx="412" ry="123" fill="none" stroke="#63bedb" stroke-opacity=".48" transform="rotate(-16 580 340)"/>
 <ellipse cx="580" cy="340" rx="412" ry="123" fill="none" stroke="#63bedb" stroke-opacity=".48" transform="rotate(23 580 340)"/>
 <text x="40" y="53" font-size="25" font-weight="bold">AI 论文观测站</text><text x="1120" y="53" text-anchor="end" font-size="18">2026.12.22 — 12.28</text>
-<path d="M455 158L267 117H232" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="455" cy="158" r="12" opacity=".34" fill="#4dffce"/><circle cx="455" cy="158" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-0.0s" cx="455" cy="158" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="218" y="125" text-anchor="end" font-size="22" font-weight="bold">Roll-JEPA</text>
-<path d="M535 290L267 256H232" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="535" cy="290" r="12" opacity=".34" fill="#4dffce"/><circle cx="535" cy="290" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-0.45s" cx="535" cy="290" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="218" y="264" text-anchor="end" font-size="22" font-weight="bold">DreamTamer</text>
-<path d="M401 403L267 444H232" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="401" cy="403" r="12" opacity=".34" fill="#4dffce"/><circle cx="401" cy="403" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-0.9s" cx="401" cy="403" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="218" y="452" text-anchor="end" font-size="22" font-weight="bold">L²WM</text>
-<path d="M505 543L267 573H232" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="505" cy="543" r="12" opacity=".34" fill="#4dffce"/><circle cx="505" cy="543" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-1.35s" cx="505" cy="543" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="218" y="581" text-anchor="end" font-size="22" font-weight="bold">Close Encounters</text>
-<path d="M679 203L893 117H928" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="679" cy="203" r="12" opacity=".34" fill="#4dffce"/><circle cx="679" cy="203" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-1.8s" cx="679" cy="203" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="942" y="125" text-anchor="start" font-size="22" font-weight="bold">Obs2Act</text>
-<path d="M754 316L893 257H928" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="754" cy="316" r="12" opacity=".34" fill="#4dffce"/><circle cx="754" cy="316" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-2.25s" cx="754" cy="316" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="942" y="265" text-anchor="start" font-size="22" font-weight="bold">AlienLab</text>
-<path d="M627 426L893 440H928" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="627" cy="426" r="12" opacity=".34" fill="#4dffce"/><circle cx="627" cy="426" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-2.7s" cx="627" cy="426" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="942" y="448" text-anchor="start" font-size="22" font-weight="bold">Multivac-RSI</text>
-<path d="M710 522L893 573H928" stroke="#8be4e0" stroke-width="1.5" fill="none"/>
- <circle cx="710" cy="522" r="12" opacity=".34" fill="#4dffce"/><circle cx="710" cy="522" r="6" fill="#baffed"/>
- <circle class="pulse" style="animation-delay:-3.15s" cx="710" cy="522" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
- <text x="942" y="581" text-anchor="start" font-size="22" font-weight="bold">RUA-Arena</text>
-<text x="580" y="648" text-anchor="middle" font-size="19" style="fill:#81f4d5">点击进入交互版　·　8 篇精选研究</text></svg>
+<path d="M483 143L290 90H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="483" cy="143" r="12" opacity=".34" fill="#76ffdc"/><circle cx="483" cy="143" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-0.0s" cx="483" cy="143" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="241" y="98" text-anchor="end" font-size="21" font-weight="bold" style="fill:#76ffdc">Roll-JEPA</text>
+<path d="M373 303L290 276H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="373" cy="303" r="12" opacity=".34" fill="#76ffdc"/><circle cx="373" cy="303" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-0.45s" cx="373" cy="303" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="241" y="284" text-anchor="end" font-size="21" font-weight="bold" style="fill:#76ffdc">DreamTamer</text>
+<path d="M534 389L290 377H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="534" cy="389" r="12" opacity=".34" fill="#76ffdc"/><circle cx="534" cy="389" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-0.9s" cx="534" cy="389" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="241" y="385" text-anchor="end" font-size="21" font-weight="bold" style="fill:#76ffdc">L²WM</text>
+<path d="M486 538L290 594H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="486" cy="538" r="12" opacity=".34" fill="#76ffdc"/><circle cx="486" cy="538" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-1.35s" cx="486" cy="538" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="241" y="602" text-anchor="end" font-size="21" font-weight="bold" style="fill:#76ffdc">Close Encounters</text>
+<path d="M669 151L869 90H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="669" cy="151" r="12" opacity=".34" fill="#76ffdc"/><circle cx="669" cy="151" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-1.8s" cx="669" cy="151" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="918" y="98" text-anchor="start" font-size="21" font-weight="bold" style="fill:#76ffdc">Obs2Act</text>
+<path d="M790 298L869 276H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="790" cy="298" r="12" opacity=".34" fill="#76ffdc"/><circle cx="790" cy="298" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-2.25s" cx="790" cy="298" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="918" y="284" text-anchor="start" font-size="21" font-weight="bold" style="fill:#76ffdc">AlienLab</text>
+<path d="M658 374L869 377H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="658" cy="374" r="12" opacity=".34" fill="#76ffdc"/><circle cx="658" cy="374" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-2.7s" cx="658" cy="374" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="918" y="385" text-anchor="start" font-size="21" font-weight="bold" style="fill:#76ffdc">Multivac-RSI</text>
+<path d="M687 533L869 594H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="687" cy="533" r="12" opacity=".34" fill="#76ffdc"/><circle cx="687" cy="533" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-3.15s" cx="687" cy="533" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+ <text x="918" y="602" text-anchor="start" font-size="21" font-weight="bold" style="fill:#76ffdc">RUA-Arena</text>
+<path d="M443 226L290 184H255" stroke="#ffb461" stroke-width="1.5" fill="none"/>
+ <circle cx="443" cy="226" r="12" opacity=".34" fill="#ffb461"/><circle cx="443" cy="226" r="6" fill="#ffb461"/>
+ <circle class="pulse" style="animation-delay:-3.6s" cx="443" cy="226" r="12" fill="none" stroke="#ffb461" stroke-width="2"/>
+ <text x="241" y="192" text-anchor="end" font-size="21" font-weight="bold" style="fill:#ffb461">3DGameAgentBench</text>
+<path d="M739 226L869 184H904" stroke="#ffb461" stroke-width="1.5" fill="none"/>
+ <circle cx="739" cy="226" r="12" opacity=".34" fill="#ffb461"/><circle cx="739" cy="226" r="6" fill="#ffb461"/>
+ <circle class="pulse" style="animation-delay:-4.05s" cx="739" cy="226" r="12" fill="none" stroke="#ffb461" stroke-width="2"/>
+ <text x="918" y="192" text-anchor="start" font-size="21" font-weight="bold" style="fill:#ffb461">WebsiteBench</text>
+<path d="M395 460L290 489H255" stroke="#ffb461" stroke-width="1.5" fill="none"/>
+ <circle cx="395" cy="460" r="12" opacity=".34" fill="#ffb461"/><circle cx="395" cy="460" r="6" fill="#ffb461"/>
+ <circle class="pulse" style="animation-delay:-4.5s" cx="395" cy="460" r="12" fill="none" stroke="#ffb461" stroke-width="2"/>
+ <text x="241" y="497" text-anchor="end" font-size="21" font-weight="bold" style="fill:#ffb461">MemoraX W1</text>
+<path d="M763 458L869 489H904" stroke="#ffb461" stroke-width="1.5" fill="none"/>
+ <circle cx="763" cy="458" r="12" opacity=".34" fill="#ffb461"/><circle cx="763" cy="458" r="6" fill="#ffb461"/>
+ <circle class="pulse" style="animation-delay:-4.95s" cx="763" cy="458" r="12" fill="none" stroke="#ffb461" stroke-width="2"/>
+ <text x="918" y="497" text-anchor="start" font-size="21" font-weight="bold" style="fill:#ffb461">RSIBench</text>
+<text x="580" y="648" text-anchor="middle" font-size="19" style="fill:#81f4d5">●  研究精选 8　 <tspan style="fill:#ffb461">●  社区热门 4</tspan>　 <tspan style="fill:white">点击进入交互版</tspan></text></svg>
