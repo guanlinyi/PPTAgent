@@ -1,4 +1,4 @@
-name: Verify and export autonomous readings
+name: Independent abstract review and export
 on:
   push:
     branches: [experiment/autopilot]
