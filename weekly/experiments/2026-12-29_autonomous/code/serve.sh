@@ -16,6 +16,6 @@ if [[ -n "${checksum:-}" ]]; then
   echo "FROM $RUNNER_TEMP/m.gguf" >"$RUNNER_TEMP/Modelfile"
   ollama create "$MODEL" -f "$RUNNER_TEMP/Modelfile" >"$RUNNER_TEMP/create" 2>&1 || { tail -c 500 "$RUNNER_TEMP/create"; exit 1; }
 else
-  ollama pull "$MODEL" >"$RUNNER_TEMP/pull" 2>&1 || { tail -c 450 "$RUNNER_TEMP/pull"; exit 1; }
+  ollama pull "$MODEL" >"$RUNNER_TEMP/first" 2>&1 || ollama pull "$MODEL" >"$RUNNER_TEMP/pull" 2>&1 || { tail -c 450 "$RUNNER_TEMP/pull"; exit 1; }
 fi
 ollama list

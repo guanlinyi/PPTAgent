@@ -1,0 +1,69 @@
+name: Independent 35B report
+on:
+  push:
+    branches: [experiment/autonomous-weekly]
+    paths: [.github/workflows/independent.yml]
+permissions:
+  contents: read
+env:
+  EXP: weekly/experiments/2026-12-29_autonomous
+  MODEL: hf.co/unsloth/Qwen3.5-35B-A3B-GGUF:UD-IQ2_M
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      pages: ${{ steps.analyze.outputs.pages }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: analyze
+        env:
+          PLAN_ONLY: '1'
+        run: |
+          pip install beautifulsoup4
+          source "$EXP/code/serve.sh"
+          python -u "$EXP/code/research.py"
+          python -c "import json; print('pages='+str(list(range(1,len(json.load(open('$EXP/output/brief.json'))['pages'])+1))))" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: research
+          path: ${{ env.EXP }}/output
+  design:
+    needs: research
+    runs-on: ubuntu-24.04
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        page: ${{ fromJSON(needs.research.outputs.pages) }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: research
+          path: ${{ env.EXP }}/output
+      - name: Load PPT Master
+        run: |
+          git init -q "$RUNNER_TEMP/master"
+          git -C "$RUNNER_TEMP/master" remote add origin https://github.com/hugohe3/ppt-master.git
+          git -C "$RUNNER_TEMP/master" sparse-checkout set skills/ppt-master/scripts skills/ppt-master/workflows skills/ppt-master/references
+          git -C "$RUNNER_TEMP/master" fetch --depth=1 --filter=blob:none origin b2b44dfd7e3b2ac1b62cd722aec4236e9d4b8e4c
+          git -C "$RUNNER_TEMP/master" checkout -q FETCH_HEAD
+          python "$RUNNER_TEMP/master/skills/ppt-master/scripts/attribution_guard.py"
+      - name: Author slide
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          pip install beautifulsoup4
+          export M="$RUNNER_TEMP/master/skills/ppt-master"
+          source "$EXP/code/serve.sh"
+          python -u "$EXP/code/research.py"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: page-${{ matrix.page }}
+          path: ${{ env.EXP }}/output/page*.json

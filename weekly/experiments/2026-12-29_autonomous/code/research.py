@@ -60,7 +60,7 @@ def run():
  (out/'sources.json').write_text(json.dumps({i:v[:3] for i,v in sources.items()},ensure_ascii=False))
  print('READ',list(sources))
  evidence={i:[r[0],r[1],r[3][:1650]] for i,r in sources.items()}
- brief=ask(f'以{period}为报道时间范围，阅读以下正文摘录，自主挑选3-4个不同AI热点（不足时按实际）。逐一分析具体进展、证据局限和下周能验证的预测，区分报道日期与事件发生时间，区分实测与推测。自主决定主线、页数（4至7页）、每页内容与视觉构思。输出 JSON 对象 title, design（全稿配色和设计意图）, pages（数组，每项含 heading, evidence, insight, visual, refs 原始整数编号数组）。每页合计不超过150汉字。\n'+json.dumps(evidence,ensure_ascii=False),2300)
+ brief=ask(f'以{period}为报道时间范围，阅读以下正文摘录，自主挑选3-4个不同AI热点（不足时按实际）。逐一分析具体进展、证据局限和下周能验证的预测，区分报道日期与事件发生时间，区分实测与推测。自主决定主线、页数（4至7页）、每页内容与视觉构思。输出 JSON 对象 title, design（全稿配色和设计意图）, pages（数组，每项含 heading, evidence, insight, visual, refs 原始整数编号数组）。每页合计不超过150汉字。design须指定十六进制主题色。所有文字用简体中文。禁止虚构数值或凭空添加事件，引用为媒体转述时注明，正文中不提无关行业资讯。每页必须有refs，使用已经阅读的原始编号。。\n'+json.dumps(evidence,ensure_ascii=False),2300)
  record('brief',brief)
  assert 4<=len(brief['pages'])<=7
  record('sources',{i:v[:3] for i,v in sources.items()})
@@ -68,15 +68,15 @@ def run():
  design(brief,sources)
 def design(brief,sources):
  skill=Path(os.environ['M'])
- context='\n'.join((skill/f).read_text()[:n] for f,n in [('SKILL.md',2400),('workflows/profiles/quick-generate.md',1400),('references/executor-base.md',650)])
+ context='\n'.join((skill/f).read_text()[:n] for f,n in [('SKILL.md',2400),('workflows/profiles/quick-generate.md',1400),('references/executor-base.md',650),('references/shared-standards-core.md',1100)])
  previous=[]
  for j,page in enumerate(brief['pages'],1):
   if os.environ.get('PAGE') and int(os.environ['PAGE'])!=j:continue
   task=f"""使用已装载的 PPT Master Skill。以下为当前制作阶段适用的技能节选。
 {context}
 运行器已完成前置检查、项目创建和研究，负责将你的绘图指令转译为原生 SVG 并调用 PPT Master 验证导出。你全权决定所有文字、字号、坐标、配色、图形、布局。不能用模板。为{period}的中文 AI 热点前瞻设计第{j}/{len(brief['pages'])}页。
-全稿标题 {brief['title']}，风格 {brief['design']}。本页研究 {page}。此前页面 {previous}。仅根据本页材料写作。正文具体，避免空话。每页都应有清晰结论，视觉构图随内容变化，留白充足，演示用中文。用真实证据，不能捏造数值或图表。
-输出对象 bg（6位十六进制背景色）, elements（按绘制顺序的数组）。每个元素必须是数组。文字用 ["T",左x,顶y,框宽,字号px,"颜色",粗体0或1,"文字"]，长文自动换行，每行高字号的1.4倍。矩形或分隔线用 ["R",左x,顶y,宽,高,"颜色"]，圆形用 ["C",圆心x,圆心y,半径,"颜色"]。所有颜色为十六进制。画布1280×720，底部y=670以后留给系统标注真实来源。字号20-60，中文每字占一个字号，合理计算框宽避免重叠。标题正文不要重复，禁止输出任何页码、来源编号、网址、占位符。最多14个元素。"""
+全稿标题 {brief['title']}，风格 {brief['design']}。本页研究 {page}。全部页面议题 {[str(x.get('heading','')) for x in brief['pages']]}。仅根据本页材料写作。正文具体，避免空话。每页都应有清晰结论，视觉构图随内容变化，留白充足，演示用中文。用真实证据，不能捏造数值或图表。
+输出对象 bg（6位十六进制背景色）, elements（按绘制顺序的数组）。每个元素必须是数组。文字用 ["T",左x,顶y,框宽,字号px,"颜色",粗体0或1,"文字"]，重要证据与局限都要保留。避免使用大段英文，长文自动换行，每行高字号的1.4倍。矩形或分隔线用 ["R",左x,顶y,宽,高,"颜色"]，圆形用 ["C",圆心x,圆心y,半径,"颜色"]。所有颜色为十六进制。画布1280×720，底部y=670以后留给系统标注真实来源。字号20-60，中文每字占一个字号，合理计算框宽避免重叠。标题正文不要重复，禁止输出任何页码、来源编号、网址、占位符。最多14个元素。"""
   for attempt in range(3):
    try:
     d=ask(task,1100)
@@ -85,9 +85,9 @@ def design(brief,sources):
    except Exception as err:
     if attempt==2:raise
     task+='\n重试，严格遵循数组格式，减少元素数量。'
-  d['sources']=[sources[str(i)][:3] for i in page.get('refs',[]) if str(i) in sources]
+  d['sources']=[sources[i][:3] for i in re.findall(r'\d+',str(page.get('refs',[]))) if i in sources]
   record('page%02d'%j,d)
-  previous.append(page['heading'])
+
 if __name__=='__main__':
  if os.environ.get('PAGE'):design(json.loads((out/'brief.json').read_text()),json.loads((out/'sources.json').read_text()))
  else:run()
