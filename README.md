@@ -4,9 +4,9 @@
 
 ## 论文星球
 
-[![进入 AI 论文观测站，点击亮点阅读研究简介与关注理由](observatory/output/planet.svg)](https://raw.githack.com/guanlinyi/PPTAgent/main/observatory/output/index.html)
+[![进入 AI 论文观测站，点击亮点阅读研究简介与关注理由](observatory/output/planet.svg)](https://raw.githack.com/guanlinyi/PPTAgent/bb2a860b5456e3b2a9f59d387793a21259d518a1/observatory/output/index.html)
 
-**[打开交互星球](https://raw.githack.com/guanlinyi/PPTAgent/main/observatory/output/index.html)**　 ·　 [导出 Markdown](https://raw.githubusercontent.com/guanlinyi/PPTAgent/main/observatory/output/papers.md)　 ·　 [下载 PPT](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/papers.pptx)　 ·　 [下载离线 HTML](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/index.html)
+**[打开交互星球](https://raw.githack.com/guanlinyi/PPTAgent/bb2a860b5456e3b2a9f59d387793a21259d518a1/observatory/output/index.html)**　 ·　 [导出 Markdown](https://raw.githubusercontent.com/guanlinyi/PPTAgent/main/observatory/output/papers.md)　 ·　 [下载 PPT](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/papers.pptx)　 ·　 [下载离线 HTML](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/index.html)
 
 **青绿色 · 研究精选**　 **橙色 · 社区热门**
 

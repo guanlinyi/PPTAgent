@@ -1,6 +1,6 @@
 # AI 论文观测站
 
-[在线交互版](https://raw.githack.com/guanlinyi/PPTAgent/main/observatory/output/index.html) 使用第三方 CDN 读取公开的 GitHub 文件。可以直接下载 output/index.html 在浏览器离线打开。打开任意亮点后，地址末尾的 #论文编号 可以定位到该篇论文。桌面显示侧栏，手机显示下方详情。候选扫描与审阅发布独立运行。
+[在线交互版](https://raw.githack.com/guanlinyi/PPTAgent/bb2a860b5456e3b2a9f59d387793a21259d518a1/observatory/output/index.html) 使用第三方 CDN 读取公开的 GitHub 文件。可以直接下载 output/index.html 在浏览器离线打开。打开任意亮点后，地址末尾的 #论文编号 可以定位到该篇论文。桌面显示侧栏，手机显示下方详情。候选扫描与审阅发布独立运行。
 
 ## 两组论文
 
