@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
-        index: [5]
+        index: [0,1,2,3]
     env:
       INDEX: ${{ matrix.index }}
     steps:
