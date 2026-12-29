@@ -1,0 +1,39 @@
+name: Resume incomplete readings
+on:
+  push:
+    branches: [experiment/autopilot]
+    paths: [.github/workflows/resumereading.yml]
+permissions:
+  actions: read
+  contents: read
+env:
+  MODEL: qwen3.5:4b
+  EXP: weekly/experiments/2026-12-29_autopilot
+jobs:
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        index: [5]
+    env:
+      INDEX: ${{ matrix.index }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: pool
+          path: ${{ env.EXP }}/output
+          run-id: 52483337918
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          pip install PyMuPDF Pillow
+          source "$EXP/code/ollama.sh"
+          python -u "$EXP/code/research.py"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: reading-${{ matrix.index }}
+          path: ${{ env.EXP }}/output/${{ matrix.index }}

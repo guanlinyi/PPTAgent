@@ -32,7 +32,7 @@ def figures(doc):
   page=doc[j];blocks=page.get_text('blocks',sort=True)
   for b in blocks:
    caption=' '.join(b[4].split())
-   match=re.match(r'^Fig(?:ure)?\.?\s*(\d{1,2})\s*[:.\u2013|]',caption,re.I)
+   match=re.match(r'^Fig(?:ure)?\.?\s*(\d{1,2})(?:\s*[:.\u2013|]|\s+(?=[A-Z]))',caption,re.I)
    if not match or b[1]<135:continue
    W=page.rect.width;wide=b[2]-b[0]>W*.46
    x0,x1=(W*.083,W*.917) if wide else ((W*.08,W*.495) if b[0]<.49*W else (.505*W,.92*W))
