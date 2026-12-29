@@ -1,0 +1,98 @@
+name: Independent paper desk
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: 'Last UTC day YYYY-MM-DD (blank = yesterday)'
+        type: string
+permissions:
+  contents: read
+env:
+  EXP: weekly/experiments/2026-12-29_autopilot
+  MODEL: qwen3.5:4b
+jobs:
+  pool:
+    runs-on: ubuntu-24.04
+    outputs:
+      indices: ${{ steps.pool.outputs.indices }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 8960cf274ecc3c483370003969e5faefeb7e410d
+      - id: pool
+        env:
+          END: ${{ inputs.end }}
+        run: python "$EXP/code/pool.py"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pool
+          path: ${{ env.EXP }}/output/pool.json
+  read:
+    needs: pool
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        index: ${{ fromJSON(needs.pool.outputs.indices) }}
+    env:
+      INDEX: ${{ matrix.index }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 8960cf274ecc3c483370003969e5faefeb7e410d
+      - uses: actions/download-artifact@v7
+        with:
+          name: pool
+          path: ${{ env.EXP }}/output
+      - run: |
+          pip install PyMuPDF Pillow
+          source "$EXP/code/ollama.sh"
+          python -u "$EXP/code/research.py"
+          mkdir -p "$EXP/input"
+          mv "$EXP/output/$INDEX" "$EXP/input/reading-$INDEX"
+          python -u "$EXP/code/review.py"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: reading-${{ matrix.index }}
+          path: ${{ env.EXP }}/input/reading-${{ matrix.index }}
+  build:
+    needs: read
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          ref: 8960cf274ecc3c483370003969e5faefeb7e410d
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: reading-*
+          path: ${{ env.EXP }}/input
+      - uses: actions/download-artifact@v7
+        with:
+          name: pool
+          path: ${{ env.EXP }}/input/pool
+      - name: Install PPT Master 8.3 and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-noto-cjk
+          python -m pip install Pillow python-pptx XlsxWriter PyYAML skia-pathops uharfbuzz PyMuPDF cairosvg numpy
+          git init -q "$RUNNER_TEMP/master"
+          git -C "$RUNNER_TEMP/master" remote add origin https://github.com/hugohe3/ppt-master.git
+          git -C "$RUNNER_TEMP/master" sparse-checkout set skills/ppt-master
+          git -C "$RUNNER_TEMP/master" fetch --depth=1 --filter=blob:none origin b2b44dfd7e3b2ac1b62cd722aec4236e9d4b8e4c
+          git -C "$RUNNER_TEMP/master" checkout -q FETCH_HEAD
+      - name: Build and verify
+        run: |
+          export M="$RUNNER_TEMP/master/skills/ppt-master"
+          bash "$EXP/code/finish.sh"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pilot-issue
+          path: ${{ env.EXP }}/output
