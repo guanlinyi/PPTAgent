@@ -26,6 +26,7 @@ with sync_playwright() as a:
   page.set_default_timeout(12000)
   page.locator('#pause').click()
   assert page.locator('.pin').count()==len(papers)
+  assert page.evaluate('''()=>{for(let k=0;k<12;k++){theta=k*Math.PI/6;paint();for(const el of document.querySelectorAll(".dot")){const r=el.getBoundingClientRect();if(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)!==el)return false}}theta=0;paint();return true}''')
   page.screenshot(path=f'output/view{width}.png',full_page=True)
   for i,p in enumerate(papers):
    page.locator('.dot').nth(i).click()

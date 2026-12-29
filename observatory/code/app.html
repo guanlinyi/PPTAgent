@@ -61,8 +61,8 @@ function paint(){
  c.fillStyle=dz<0?'#4288c355':hot?'#76f4e8':'#67baff';let r=dz<0?1.15:hot?1.95:1.3;
  c.fillRect(500+(dx*.94-y*.342)*284,355+(dx*.342+y*.94)*284,r,r)}
  c.restore();controls.forEach(([a,b],i)=>{
- let [x,y,lx,ly]=points[i],v=(x-500)/280,k=(y-355)/280,r=Math.sqrt(Math.max(0,1-k*k)),angle=Math.asin(Math.max(-1,Math.min(1,v/r)))+.17*Math.sin(theta*2+i*.6);
- x=500+280*r*Math.sin(angle);y+=8*Math.sin(theta*2+i);
+ let [x,y,lx,ly]=points[i],v=(x-500)/280,k=(y-355)/280,r=Math.sqrt(Math.max(0,1-k*k)),angle=Math.asin(Math.max(-1,Math.min(1,v/r)))+.08*Math.sin(theta*2+i*.6);
+ x=500+280*r*Math.sin(angle);y+=5*Math.sin(theta*2+i);
  if(w<540){lx=lx<500?164:836;x=500+(x-500)*.84;y=355+(y-355)*.658}
  if(w>=540&&w<720)lx=lx<500?155:845;
  lx=Math.max((a.offsetWidth/2+1)*1000/w,Math.min(1000-(a.offsetWidth/2+1)*1000/w,lx));a.style.left=lx/10+'%';a.style.top=ly/7.2+'%';b.style.left=x/10+'%';b.style.top=y/7.2+'%';
