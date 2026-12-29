@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright
 os.chdir(Path(__file__).resolve().parents[1])
 out=Path("output")
 papers=[p for p in json.load(open('input/papers.json')) if p['reviewed']]
+assert len(papers)==len((out/"papers.md").read_text().split("\n## "))-1
 with sync_playwright() as a:
  browser=a.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
  for width,height in [(1380,860),(390,844)]:
