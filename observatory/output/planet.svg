@@ -21,9 +21,9 @@
  <circle cx="373" cy="303" r="12" opacity=".34" fill="#76ffdc"/><circle cx="373" cy="303" r="6" fill="#76ffdc"/>
  <circle class="pulse" style="animation-delay:-0.45s" cx="373" cy="303" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
  <text x="241" y="284" text-anchor="end" font-size="21" font-weight="bold" style="fill:#76ffdc">DreamTamer</text>
-<path d="M534 389L290 377H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
- <circle cx="534" cy="389" r="12" opacity=".34" fill="#76ffdc"/><circle cx="534" cy="389" r="6" fill="#76ffdc"/>
- <circle class="pulse" style="animation-delay:-0.9s" cx="534" cy="389" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+<path d="M495 389L290 377H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="495" cy="389" r="12" opacity=".34" fill="#76ffdc"/><circle cx="495" cy="389" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-0.9s" cx="495" cy="389" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
  <text x="241" y="385" text-anchor="end" font-size="21" font-weight="bold" style="fill:#76ffdc">L²WM</text>
 <path d="M486 538L290 594H255" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
  <circle cx="486" cy="538" r="12" opacity=".34" fill="#76ffdc"/><circle cx="486" cy="538" r="6" fill="#76ffdc"/>
@@ -37,9 +37,9 @@
  <circle cx="790" cy="298" r="12" opacity=".34" fill="#76ffdc"/><circle cx="790" cy="298" r="6" fill="#76ffdc"/>
  <circle class="pulse" style="animation-delay:-2.25s" cx="790" cy="298" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
  <text x="918" y="284" text-anchor="start" font-size="21" font-weight="bold" style="fill:#76ffdc">AlienLab</text>
-<path d="M658 374L869 377H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
- <circle cx="658" cy="374" r="12" opacity=".34" fill="#76ffdc"/><circle cx="658" cy="374" r="6" fill="#76ffdc"/>
- <circle class="pulse" style="animation-delay:-2.7s" cx="658" cy="374" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
+<path d="M670 378L869 377H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
+ <circle cx="670" cy="378" r="12" opacity=".34" fill="#76ffdc"/><circle cx="670" cy="378" r="6" fill="#76ffdc"/>
+ <circle class="pulse" style="animation-delay:-2.7s" cx="670" cy="378" r="12" fill="none" stroke="#76ffdc" stroke-width="2"/>
  <text x="918" y="385" text-anchor="start" font-size="21" font-weight="bold" style="fill:#76ffdc">Multivac-RSI</text>
 <path d="M687 533L869 594H904" stroke="#76ffdc" stroke-width="1.5" fill="none"/>
  <circle cx="687" cy="533" r="12" opacity=".34" fill="#76ffdc"/><circle cx="687" cy="533" r="6" fill="#76ffdc"/>
