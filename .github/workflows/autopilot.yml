@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          ref: 8960cf274ecc3c483370003969e5faefeb7e410d
+          ref: 1b22e0597072ca5025e6f8bb8887c307816acf4f
       - id: pool
         env:
           END: ${{ inputs.end }}
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          ref: 8960cf274ecc3c483370003969e5faefeb7e410d
+          ref: 1b22e0597072ca5025e6f8bb8887c307816acf4f
       - uses: actions/download-artifact@v7
         with:
           name: pool
@@ -50,6 +50,7 @@ jobs:
       - run: |
           pip install PyMuPDF Pillow
           source "$EXP/code/ollama.sh"
+          python "$EXP/code/numbers_check.py"
           python -u "$EXP/code/research.py"
           mkdir -p "$EXP/input"
           mv "$EXP/output/$INDEX" "$EXP/input/reading-$INDEX"
@@ -68,7 +69,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          ref: 8960cf274ecc3c483370003969e5faefeb7e410d
+          ref: 1b22e0597072ca5025e6f8bb8887c307816acf4f
       - uses: actions/download-artifact@v7
         with:
           pattern: reading-*
