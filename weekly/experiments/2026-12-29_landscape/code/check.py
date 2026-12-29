@@ -27,3 +27,10 @@ m=json.load(open('../2026-12-29_source-figures/input/meta.json'))
 for j,k in enumerate('41456 37079 37744 36899 39766 41291'.split(),1):
  assert ''.join(m[k]['title'].split()) in ''.join(d[j].get_text().split())
  assert len(d[j].get_links())==7
+graph=json.load(open('../../../atlas/input/2026-12-28.json'))
+assert {l.get('page') for l in d[0].get_links()} >= {1,2,3,4,5,6,8,9}
+for page,name,aid in graph['papers']:
+ assert 'https://arxiv.org/abs/'+aid in {l.get('uri') for l in d[page-1].get_links()}
+assert len(d[7].get_links())>=18
+assert all(p.get_image_info() for p in list(d)[1:7])
+print('Verified all six source figures, article targets and overview navigation')

@@ -2,8 +2,8 @@ name: AI landscape
 on:
   workflow_dispatch:
   push:
-    branches: [main, experiment/source-figures]
-    paths: ['.github/workflows/landscape.yml', 'weekly/experiments/2026-12-29_landscape/code/**', 'weekly/experiments/2026-12-29_source-figures/code/**']
+    branches: [main]
+    paths: ['.github/workflows/landscape.yml', 'weekly/experiments/2026-12-29_landscape/code/**', 'weekly/experiments/2026-12-29_source-figures/code/**', 'weekly/experiments/2026-12-29_field-map/code/**', 'weekly/experiments/2026-12-29_explainer/code/**', 'atlas/input/2026-12-28.json']
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 932" width="1160" height="932" role="img">
+<title>AI 技术图谱 · 绿色为当期精选研究</title>
+<style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif} .pulse{animation:flow 4s linear infinite}@keyframes flow{to{stroke-dashoffset:-64}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}</style>
+<rect width="1160" height="932" fill="#0b1b2a" rx="16"/>
+<text x="34" y="51" fill="#ffffff" font-size="30" font-weight="700" text-anchor="start">AI 技术图谱</text>
+<text x="242" y="50" fill="#8cabbf" font-size="18" font-weight="600" text-anchor="start">PPTAGENT    /    2026-12-28</text>
+<text x="1124" y="50" fill="#73efc6" font-size="18" font-weight="600" text-anchor="end">绿色模块对应精选论文   ·   数字为页码</text>
+<text x="147" y="108" fill="#f6fafd" font-size="21" font-weight="700" text-anchor="middle">数据输入</text>
+<text x="435" y="108" fill="#f6fafd" font-size="21" font-weight="700" text-anchor="middle">模型与方法</text>
+<text x="723" y="108" fill="#f6fafd" font-size="21" font-weight="700" text-anchor="middle">任务能力</text>
+<text x="1011" y="108" fill="#f6fafd" font-size="21" font-weight="700" text-anchor="middle">应用系统</text>
+<path d="M262 159 C293 159 290 159 321 159" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="33" y="139" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="166" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">知识库与规则</text>
+<path d="M550 159 C581 159 578 159 609 159" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="321" y="139" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="435" y="166" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">知识表示与逻辑推理</text>
+<path d="M838 159 C869 159 866 159 897 159" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="609" y="139" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="723" y="166" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">约束求解与规划</text>
+<rect x="897" y="139" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="166" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">排班与资源调度</text>
+<path d="M262 213 C293 213 290 213 321 213" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="33" y="193" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="220" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">传感器观测</text>
+<path d="M550 213 C581 213 578 213 609 213" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="321" y="193" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="435" y="220" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">贝叶斯更新与状态估计</text>
+<path d="M838 213 C869 213 866 213 897 213" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="609" y="193" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="723" y="220" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">轨迹预测</text>
+<rect x="897" y="193" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="220" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">自动驾驶风险预警</text>
+<path d="M262 267 C293 267 290 267 321 267" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="33" y="247" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="274" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">语音与文本</text>
+<path d="M550 267 C581 267 578 267 609 267" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="321" y="247" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="435" y="274" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">语音识别与语言模型</text>
+<path d="M838 267 C869 267 866 267 897 267" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="609" y="247" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="723" y="274" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">语义理解与检索</text>
+<rect x="897" y="247" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="274" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">语音问答助手</text>
+<path d="M262 321 C293 321 290 321 321 321" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M262 321 C293 321 290 321 321 321" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="33" y="301" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="328" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">图像与视频</text>
+<path d="M550 321 C581 321 578 321 609 321" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M550 321 C581 321 578 321 609 321" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="321" y="301" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="422" y="328" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">多模态大模型</text>
+<text x="527" y="327" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">02</text>
+<path d="M838 321 C869 321 866 321 897 321" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M838 321 C869 321 866 321 897 321" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="609" y="301" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="710" y="328" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">三维重建与空间推理</text>
+<text x="815" y="327" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">02</text>
+<rect x="897" y="301" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="328" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">室内空间问答</text>
+<path d="M262 375 C293 375 290 375 321 375" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="33" y="355" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="382" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">文本或参考图</text>
+<path d="M550 375 C581 375 578 375 609 375" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="321" y="355" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="435" y="382" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">扩散模型与流匹配</text>
+<path d="M838 375 C869 375 866 375 897 375" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="609" y="355" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="723" y="382" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">图像、视频或三维生成</text>
+<rect x="897" y="355" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="382" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">设计与内容创作</text>
+<path d="M262 429 C293 429 290 429 321 429" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M262 429 C293 429 290 429 321 429" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="33" y="409" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="436" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">视觉与机器人状态</text>
+<path d="M550 429 C581 429 578 429 609 429" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M550 429 C581 429 578 429 609 429" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="321" y="409" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="435" y="436" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">流匹配策略</text>
+<path d="M838 429 C869 429 866 429 897 429" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M838 429 C869 429 866 429 897 429" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="609" y="409" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="710" y="436" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">并行动作生成</text>
+<text x="815" y="435" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">03</text>
+<rect x="897" y="409" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="436" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">机器人实时控制</text>
+<path d="M262 483 C293 483 290 483 321 483" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="33" y="463" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="490" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">任务描述与代码</text>
+<path d="M550 483 C581 483 578 483 609 483" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="321" y="463" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="435" y="490" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">大语言模型与工具调用</text>
+<path d="M838 483 C869 483 866 483 897 483" stroke="#38546a" stroke-width="2" fill="none"/>
+<rect x="609" y="463" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="723" y="490" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">代码生成与调试</text>
+<rect x="897" y="463" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="490" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">编程智能体</text>
+<path d="M262 537 C293 537 290 537 321 537" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M262 537 C293 537 290 537 321 537" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="33" y="517" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="147" y="544" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">用户请求与工作记录</text>
+<path d="M550 537 C581 537 578 537 609 537" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M550 537 C581 537 578 537 609 537" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="321" y="517" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="422" y="544" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">本地与云端模型路由</text>
+<text x="527" y="543" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">05</text>
+<path d="M838 537 C869 537 866 537 897 537" stroke="#38546a" stroke-width="2" fill="none"/>
+<path class="pulse" d="M838 537 C869 537 866 537 897 537" stroke="#5ce8be" stroke-width="2" stroke-dasharray="6 10" fill="none"/>
+<rect x="609" y="517" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="723" y="544" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">多轮任务执行</text>
+<rect x="897" y="517" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="1011" y="544" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">桌面智能助手</text>
+<path d="M262 321 C293 321 290 375 321 375" stroke="#38546a" stroke-width="2" fill="none"/>
+<path d="M262 429 C293 429 290 321 321 321" stroke="#38546a" stroke-width="2" fill="none"/>
+<path d="M550 321 C581 321 578 375 609 375" stroke="#38546a" stroke-width="2" fill="none"/>
+<path d="M262 375 C293 375 290 321 321 321" stroke="#38546a" stroke-width="2" fill="none"/>
+<path d="M838 267 C869 267 866 537 897 537" stroke="#38546a" stroke-width="2" fill="none"/>
+<path d="M838 483 C869 483 866 537 897 537" stroke="#38546a" stroke-width="2" fill="none"/>
+<text x="147" y="618" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">部署与优化</text>
+<g transform="translate(249,0) scale(.935,1)">
+<rect x="0" y="591" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="114" y="618" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">训练与微调</text>
+</g>
+<g transform="translate(472,0) scale(.935,1)">
+<rect x="0" y="591" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="101" y="618" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">专家裁剪与蒸馏</text>
+<text x="206" y="617" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">04</text>
+</g>
+<g transform="translate(695,0) scale(.935,1)">
+<rect x="0" y="591" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="114" y="618" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">量化与推理加速</text>
+</g>
+<g transform="translate(918,0) scale(.935,1)">
+<rect x="0" y="591" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="114" y="618" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">运行监测</text>
+</g>
+<text x="147" y="671" fill="#ffffff" font-size="19" font-weight="700" text-anchor="middle">评测与风险</text>
+<g transform="translate(249,0) scale(.935,1)">
+<rect x="0" y="644" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="114" y="671" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">安全与隐私</text>
+</g>
+<g transform="translate(472,0) scale(.935,1)">
+<rect x="0" y="644" width="229" height="40" rx="8" fill="#1a3145"/>
+<text x="114" y="671" fill="#b4cadb" font-size="18" font-weight="400" text-anchor="middle">偏差与鲁棒性</text>
+</g>
+<g transform="translate(695,0) scale(.935,1)">
+<rect x="0" y="644" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="101" y="671" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">网站功能评测</text>
+<text x="206" y="670" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">06</text>
+</g>
+<g transform="translate(918,0) scale(.935,1)">
+<rect x="0" y="644" width="229" height="40" rx="8" fill="#73efc6"/>
+<text x="101" y="671" fill="#092e30" font-size="18" font-weight="700" text-anchor="middle">游戏回归测试</text>
+<text x="206" y="670" fill="#0f5f50" font-size="15" font-weight="700" text-anchor="middle">07</text>
+</g>
+<text x="35" y="731" fill="#a5bfd3" font-size="17" font-weight="400" text-anchor="start">从左向右读  ·  连线表示可选组合，部署和评测跨越多个系统。</text>
+<text x="1124" y="731" fill="#73efc6" font-size="17" font-weight="700" text-anchor="end">6 篇论文    /    8 条主路径</text>
+<rect x="26" y="762" width="1108" height="149" rx="8" fill="#10283b"/>
+<text x="50" y="799" fill="#eaf7ff" font-size="19" font-weight="700" text-anchor="start">论文雷达   /   2026-12-22 — 2026-12-28</text>
+<text x="1107" y="799" fill="#93bdd5" font-size="16" font-weight="500" text-anchor="end">105 篇候选   ·   标题匹配可重叠</text>
+<text x="49" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">推理与规划</text>
+<text x="159" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">6</text>
+<rect x="49" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="49" y="867" width="25.4" height="7" rx="8" fill="#74cbff"/>
+<text x="183" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">轨迹与预测</text>
+<text x="293" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">3</text>
+<rect x="183" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="183" y="867" width="12.7" height="7" rx="8" fill="#74cbff"/>
+<text x="317" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">语音与语言</text>
+<text x="427" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">13</text>
+<rect x="317" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="317" y="867" width="55.0" height="7" rx="8" fill="#74cbff"/>
+<text x="451" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">空间与视觉</text>
+<text x="561" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">12</text>
+<rect x="451" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="451" y="867" width="50.8" height="7" rx="8" fill="#74cbff"/>
+<text x="585" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">内容生成</text>
+<text x="695" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">8</text>
+<rect x="585" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="585" y="867" width="33.8" height="7" rx="8" fill="#74cbff"/>
+<text x="719" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">机器人</text>
+<text x="829" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">11</text>
+<rect x="719" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="719" y="867" width="46.5" height="7" rx="8" fill="#74cbff"/>
+<text x="853" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">编程与软件</text>
+<text x="963" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">6</text>
+<rect x="853" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="853" y="867" width="25.4" height="7" rx="8" fill="#74cbff"/>
+<text x="987" y="845" fill="#b7d7e8" font-size="16" font-weight="500" text-anchor="start">智能体</text>
+<text x="1097" y="845" fill="#74cbff" font-size="16" font-weight="700" text-anchor="end">26</text>
+<rect x="987" y="867" width="110" height="7" rx="8" fill="#27465e"/>
+<rect x="987" y="867" width="110.0" height="7" rx="8" fill="#74cbff"/>
+</svg>

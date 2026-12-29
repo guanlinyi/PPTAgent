@@ -46,7 +46,7 @@ def head(no,kind,title):
  box(942,14,304,32,f'2026.12.22 – 12.28      {no:02} / 10',18,gray)
  box(42,50,1190,45,title,31,ink,True)
 def node(x,y,w,h,label,size=19,bg='EEF3F4'):
- act=isinstance(label,tuple)
+ act=isinstance(label,(tuple,list))
  name=label[0]+f'   {label[1]:02}' if act else label
  sh=box(x,y,w,h,name,size,white if act else ink,act,teal if act else bg,True)
  if act:sh.click_action.target_slide=prs.slides[label[1]-1]
@@ -56,15 +56,8 @@ slide=front
 head(1,'技术全景','AI 技术全景图   |   从输入数据到实际应用')
 box(45,101,830,29,'横向箭头表示一种可行的技术组合。同一种方法可以支持多项任务。',18,gray)
 box(887,101,365,29,'绿色为本期研究，点击可跳转到对应页。',17,teal,True)
-rows=[
-['知识库与规则','知识表示与逻辑推理','约束求解与规划','排班与资源调度'],
-['传感器观测','贝叶斯更新与状态估计','轨迹预测','自动驾驶风险预警'],
-['语音与文本','语音识别与语言模型','语义理解与检索','语音问答助手'],
-['图像与视频',('多模态大模型',2),('三维重建与空间推理',2),'室内空间问答'],
-['文本或参考图','扩散模型与流匹配','图像、视频或三维生成','设计与内容创作'],
-['视觉与机器人状态','流匹配策略',('并行动作生成',3),'机器人实时控制'],
-['任务描述与代码','大语言模型与工具调用','代码生成与调试','编程智能体'],
-['用户请求与工作记录',('本地与云端模型路由',5),'多轮任务执行','桌面智能助手']]
+graph=json.load(open('../../../atlas/input/2026-12-28.json'))
+rows=graph['paths']
 for j,l in enumerate(['数据输入','模型与方法','任务能力','应用系统']):
  box(44+j*307,145,270,38,l,19,white,True,ink,True)
 for i,row in enumerate(rows):
@@ -72,7 +65,7 @@ for i,row in enumerate(rows):
  for j,label in enumerate(row):
   node(44+j*307,y,270,38,label)
   if j<3:arrow(314+j*307,y,37)
-for idx,ls in enumerate([['部署与优化','训练与微调',('专家裁剪与蒸馏',4),'量化与推理加速','运行监测'],['评测与风险','安全与隐私','偏差与鲁棒性',('网站功能评测',6),('游戏回归测试',7)]]):
+for idx,ls in enumerate(graph["bands"]):
  y=562+idx*45
  for j,name in enumerate(ls):
   if j==0:box(44,y,184,38,name,18,white,True,gray,True)

@@ -1,0 +1,34 @@
+name: AI atlas
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 1 * * 1'
+  push:
+    branches: [main]
+    paths: ['atlas/input/**', 'atlas/code/**', '.github/workflows/atlas.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atlas-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Gather seven complete UTC dates
+        run: python3 atlas/code/radar.py
+      - name: Draw reviewed paths and candidate counts
+        run: python3 atlas/code/render.py
+      - name: Publish changed public data only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md atlas/output/atlas.svg atlas/output/edition.md atlas/output/counts.json
+          if git diff --cached --quiet; then echo "Up to date"; exit 0; fi
+          git commit -m 'Refresh AI paper radar and knowledge graph'
+          git push origin HEAD:main
