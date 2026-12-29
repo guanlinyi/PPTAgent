@@ -2,6 +2,18 @@
 
 [![周报构建](https://github.com/guanlinyi/PPTAgent/actions/workflows/landscape.yml/badge.svg)](https://github.com/guanlinyi/PPTAgent/actions/workflows/landscape.yml) [![论文扫描](https://github.com/guanlinyi/PPTAgent/actions/workflows/atlas.yml/badge.svg)](https://github.com/guanlinyi/PPTAgent/actions/workflows/atlas.yml)
 
+## 论文星球
+
+[![进入 AI 论文观测站，点击亮点阅读研究简介与关注理由](observatory/output/planet.svg)](https://raw.githack.com/guanlinyi/PPTAgent/main/observatory/output/index.html)
+
+**[打开交互星球](https://raw.githack.com/guanlinyi/PPTAgent/main/observatory/output/index.html)**　 ·　 [导出 Markdown](https://raw.githubusercontent.com/guanlinyi/PPTAgent/main/observatory/output/papers.md)　 ·　 [下载 PPT](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/papers.pptx)　 ·　 [下载离线 HTML](https://github.com/guanlinyi/PPTAgent/raw/refs/heads/main/observatory/output/index.html)
+
+点击上图进入交互版，再点击发光的论文节点。在侧栏查看研究介绍、论文原图、实验结果和关注理由。两种导出均包含全部亮点。在线版通过第三方 raw.githack.com 展示本仓库的公开 HTML，离线版无需联网即可阅读和导出。
+
+[在 GitHub 阅读全部论文摘要](observatory/output/papers.md) · [重新构建观测站](https://github.com/guanlinyi/PPTAgent/actions/workflows/observatory.yml) · [数据与发布说明](observatory/README.md)
+
+## 已审阅周报与技术图谱
+
 **AI 热点前瞻** · [生成或下载 10 页周报](https://github.com/guanlinyi/PPTAgent/actions/workflows/landscape.yml) · [精选论文索引](atlas/output/edition.md) · [图谱数据](atlas/input)
 
 [![AI 技术图谱，绿色节点标注精选论文的页码](atlas/output/atlas.svg)](atlas/output/edition.md)
