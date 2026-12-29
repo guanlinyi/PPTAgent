@@ -1,0 +1,42 @@
+name: AI landscape
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, experiment/source-figures]
+    paths: ['.github/workflows/landscape.yml', 'weekly/experiments/2026-12-29_landscape/code/**', 'weekly/experiments/2026-12-29_source-figures/code/**']
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PPT Master 8.3 and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-noto-cjk
+          python -m pip install Pillow python-pptx XlsxWriter PyYAML skia-pathops uharfbuzz PyMuPDF cairosvg numpy
+          git init -q "$RUNNER_TEMP/master"
+          git -C "$RUNNER_TEMP/master" remote add origin https://github.com/hugohe3/ppt-master.git
+          git -C "$RUNNER_TEMP/master" sparse-checkout set skills/ppt-master
+          git -C "$RUNNER_TEMP/master" fetch --depth=1 --filter=blob:none origin b2b44dfd7e3b2ac1b62cd722aec4236e9d4b8e4c
+          git -C "$RUNNER_TEMP/master" checkout -q FETCH_HEAD
+      - name: Build and verify
+        run: |
+          export M="$RUNNER_TEMP/master/skills/ppt-master"
+          bash weekly/experiments/2026-12-29_landscape/code/cloud.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AI-landscape-${{ github.run_id }}
+          path: |
+            weekly/experiments/2026-12-29_landscape/output/AI-landscape.*
+            weekly/experiments/2026-12-29_landscape/output/overview.png
+            weekly/experiments/2026-12-29_landscape/output/preview.jpg
+          if-no-files-found: error
+          retention-days: 30

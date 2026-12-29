@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,hashlib,subprocess
 for k,m in json.load(open('input/meta.json')).items():
+ if k=="41450": continue
  path=Path('input',k+'.pdf')
  if not path.exists():
   subprocess.run(['curl','-fsSL','--retry','2','https://arxiv.org/pdf/'+m['id'],'-o',str(path)],check=True)
