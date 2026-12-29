@@ -14,6 +14,7 @@ for i,page in enumerate(d):
   p=rows[i-1]
   norm=lambda t:re.sub(r'\s+','',t)
   print('PDF',p['id'],[k for k in ['headline','title','result','why','method','problem'] if norm(p[k]) not in norm(page.get_text())])
+  assert all(norm(p[k]) in norm(page.get_text()) for k in ['headline','title','result','why','method','problem'])
   assert page.get_image_info() and len(page.get_links())>=2
  else:
   for s in prs.slides[0].shapes:

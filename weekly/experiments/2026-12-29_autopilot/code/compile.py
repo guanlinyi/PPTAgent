@@ -40,7 +40,7 @@ audit=dict(week=period,candidates=len(pool['db']),missing_indices=missing,checks
 (out/'draft.json').write_text(json.dumps(papers,ensure_ascii=False,indent=2))
 (out/'heat.json').write_text(json.dumps(heat))
 project=Path(sys.argv[1])
-a=['<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, Microsoft YaHei" lang="zh-CN" data-pptx-page-role="cover">','<rect id="canvas" x="0" y="0" width="1280" height="720" fill="#0B1C2B" data-pptx-role="background"/>']
+a=['<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" font-family="Noto Sans CJK SC" lang="zh-CN" data-pptx-page-role="cover">','<rect id="canvas" x="0" y="0" width="1280" height="720" fill="#0B1C2B" data-pptx-role="background"/>']
 def text(x,y,s,size,color='#FFFFFF',b=0):
  a.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{700 if b else 400}" fill="{color}">{escape(s)}</text>')
 mint='#8DF1CE';gray='#ABC2D3';gold='#FFC38A'
@@ -53,8 +53,8 @@ for j,p in enumerate(papers):
  text(55,y,f'{j+2:02}',18,gray)
  text(114,y,p['group'],19,col,1)
  text(254,y,p['topic'][:9],20,gray)
- text(486,y,p['headline'][:32],21,'#ffffff',1)
+ text(486,y,p['name'][:30],21,'#ffffff',1)
  a.append('</g>')
-text(54,684,'模型自动生成，未经人工改稿或独立复现。点击标题查看对应论文解读。',18,gray)
+text(54,684,'模型自动生成，未经人工改稿或独立复现。点击名称查看对应论文解读。',18,gray)
 a.append('</svg>')
 (project/'svg_output'/'01_index.svg').write_text('\n'.join(a))

@@ -30,8 +30,8 @@ def txt(x,y,w,h,t,z=20,c=ink,b=False,link=None):
  for i,l in enumerate(t.split('\n')):
   a=tf.add_paragraph() if i else tf.paragraphs[0]
   a.space_after=a.space_before=Pt(0);a.line_spacing=Pt(z*.98)
-  r=a.add_run();r.text=l;r.font.name='Microsoft YaHei';r.font.size=Pt(z*.75);r.font.color.rgb=RGBColor.from_string(c);r.font.bold=b
-  ea=OxmlElement('a:ea');ea.set('typeface','Microsoft YaHei');r._r.get_or_add_rPr().append(ea)
+  r=a.add_run();r.text=l;r.font.name='Noto Sans CJK SC' if draft else 'Microsoft YaHei';r.font.size=Pt(z*.75);r.font.color.rgb=RGBColor.from_string(c);r.font.bold=b
+  ea=OxmlElement('a:ea');ea.set('typeface',r.font.name);r._r.get_or_add_rPr().append(ea)
  if link:s.click_action.hyperlink.address=link
 def wrap(s):
  lines=[];current='';count=0
@@ -54,6 +54,8 @@ for i,p in enumerate(ps):
   badge+=f" · {p['votes']} 票 · {p['comments']} 条评论"
   p['discussion']='https://huggingface.co/papers/'+p['id']
  slide=prs.slides.add_slide(prs.slide_layouts[0 if draft else 6])
+ if draft:
+  bg=slide.background.fill;bg.solid();bg.fore_color.rgb=RGBColor.from_string("FFFFFF")
  txt(47,17,860,32,p['name'][:18]+'   /   '+p['topic'][:9]+'   /   '+badge,19,accent,True,p.get('discussion'))
  txt(946,17,300,32,f'{period}   {i+1+bool(draft):02} / {len(ps)+bool(draft):02}',17,muted)
  txt(46,56,1180,45,p['headline'],min(32,max(18,1115//max(1,len(p['headline'])))),ink,True)

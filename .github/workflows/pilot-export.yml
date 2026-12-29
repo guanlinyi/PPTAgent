@@ -1,4 +1,4 @@
-name: Independent abstract review and export
+name: Export all reviewed readings
 on:
   push:
     branches: [experiment/autopilot]
@@ -10,56 +10,28 @@ env:
   EXP: weekly/experiments/2026-12-29_autopilot
   MODEL: qwen3.5:4b
 jobs:
-  verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 24
-    strategy:
-      fail-fast: false
-      matrix:
-        index: [0,1,2,3,4,5,6,7]
-    env:
-      INDEX: ${{ matrix.index }}
-      SOURCE: ${{ matrix.index < 4 && '52483707609' || matrix.index == 5 && '52483609757' || '52483337918' }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Wait for the selected matrix artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in {1..40}; do
-            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE/artifacts" --jq ".artifacts | map(select(.name==\"reading-$INDEX\")) | length")
-            if [ "$count" = 1 ]; then break; fi
-            sleep 15
-          done
-      - uses: actions/download-artifact@v7
-        with:
-          name: reading-${{ matrix.index }}
-          path: ${{ env.EXP }}/input/reading-${{ matrix.index }}
-          run-id: ${{ env.SOURCE }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-      - run: |
-          test -s "$EXP/input/reading-$INDEX/paper.json"
-          source "$EXP/code/ollama.sh"
-          python -u "$EXP/code/review.py"
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: reading-${{ matrix.index }}
-          path: ${{ env.EXP }}/input/reading-${{ matrix.index }}
   build:
-    needs: verify
-    if: always() && !cancelled()
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Await all independent reviews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..40}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/52484609992/artifacts" --jq '[.artifacts[] | select(.name|startswith("reading-"))]|length')
+            if [ "$count" = 8 ]; then exit 0; fi
+            sleep 12
+          done
+          exit 1
       - uses: actions/download-artifact@v7
         with:
           pattern: reading-*
+          run-id: 52484609992
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ env.EXP }}/input
       - uses: actions/download-artifact@v7
         with:
