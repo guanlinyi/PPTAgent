@@ -1,0 +1,88 @@
+name: Verify and export autonomous readings
+on:
+  push:
+    branches: [experiment/autopilot]
+    paths: [.github/workflows/pilot-export.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  EXP: weekly/experiments/2026-12-29_autopilot
+  MODEL: qwen3.5:4b
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7]
+    env:
+      INDEX: ${{ matrix.index }}
+      SOURCE: ${{ matrix.index < 4 && '52483707609' || matrix.index == 5 && '52483609757' || '52483337918' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Wait for the selected matrix artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..40}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE/artifacts" --jq ".artifacts | map(select(.name==\"reading-$INDEX\")) | length")
+            if [ "$count" = 1 ]; then break; fi
+            sleep 15
+          done
+      - uses: actions/download-artifact@v7
+        with:
+          name: reading-${{ matrix.index }}
+          path: ${{ env.EXP }}/input/reading-${{ matrix.index }}
+          run-id: ${{ env.SOURCE }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          test -s "$EXP/input/reading-$INDEX/paper.json"
+          source "$EXP/code/ollama.sh"
+          python -u "$EXP/code/review.py"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: reading-${{ matrix.index }}
+          path: ${{ env.EXP }}/input/reading-${{ matrix.index }}
+  build:
+    needs: verify
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: reading-*
+          path: ${{ env.EXP }}/input
+      - uses: actions/download-artifact@v7
+        with:
+          name: pool
+          path: ${{ env.EXP }}/input/pool
+          run-id: 52483337918
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install PPT Master 8.3 and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-noto-cjk
+          python -m pip install Pillow python-pptx XlsxWriter PyYAML skia-pathops uharfbuzz PyMuPDF cairosvg numpy
+          git init -q "$RUNNER_TEMP/master"
+          git -C "$RUNNER_TEMP/master" remote add origin https://github.com/hugohe3/ppt-master.git
+          git -C "$RUNNER_TEMP/master" sparse-checkout set skills/ppt-master
+          git -C "$RUNNER_TEMP/master" fetch --depth=1 --filter=blob:none origin b2b44dfd7e3b2ac1b62cd722aec4236e9d4b8e4c
+          git -C "$RUNNER_TEMP/master" checkout -q FETCH_HEAD
+      - name: Build and verify
+        run: |
+          export M="$RUNNER_TEMP/master/skills/ppt-master"
+          bash "$EXP/code/finish.sh"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: pilot-issue
+          path: ${{ env.EXP }}/output

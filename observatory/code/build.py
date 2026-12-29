@@ -7,16 +7,20 @@ from pptx.oxml.xmlchemy import OxmlElement
 from pptx.enum.text import MSO_ANCHOR
 from PIL import Image
 os.chdir(Path(__file__).resolve().parents[1])
-out=Path('output');out.mkdir(exist_ok=True)
-allpapers=json.load(open('input/papers.json'))
-from heat import select
-heat=json.load(open('input/heat.json'))
-ps=select(allpapers,heat)
+draft=os.getenv('DRAFT_DIR')
+out=Path(draft or 'output');out.mkdir(exist_ok=True)
+if draft:
+ ps=json.load(open(out/'draft.json'))
+ heat=json.load(open(out/'heat.json'))
+else:
+ from heat import select
+ heat=json.load(open('input/heat.json'))
+ ps=select(json.load(open('input/papers.json')),heat)
 assert 1<=len(ps)<=12
 nsel=sum(p['selected'] for p in ps)
 nhot=sum(p['hot'] for p in ps)
-period=json.load(open('input/papers.json'))[0]['edition']
-prs=Presentation();prs.slide_width=12192000;prs.slide_height=6858000
+period=ps[0]['edition']
+prs=Presentation(str(out/'index.pptx')) if draft else Presentation();prs.slide_width=12192000;prs.slide_height=6858000
 def u(v):return round(v*9525)
 ink='102635';teal='006955';muted='456074'
 def txt(x,y,w,h,t,z=20,c=ink,b=False,link=None):
@@ -38,6 +42,7 @@ def wrap(s):
   current+=ch;count+=z
  return lines+[current]
 md=['# AI 论文观测站 · '+period,'',f'研究精选 {nsel} 篇 · 社区热门 {nhot} 篇 · 去重后 {len(ps)} 篇。', '',f"热门取自 Hugging Face Daily Papers 本期 {len(heat['metrics'])} 篇候选，票数和评论数均进入前 10% 后按票数取前四。数据为本期快照，研究数据来自作者，未经独立复现。",'']
+if draft:md+=['模型自动生成，未人工改稿。实验数字、归因与裁图请核对原文。','']
 for i,p in enumerate(ps):
  page,fig=p['figure'][:2]
  url='https://arxiv.org/abs/'+p['id'];src='https://arxiv.org/pdf/'+p['id']+'#page='+str(page)
@@ -48,23 +53,38 @@ for i,p in enumerate(ps):
  if p['hot']:
   badge+=f" · {p['votes']} 票 · {p['comments']} 条评论"
   p['discussion']='https://huggingface.co/papers/'+p['id']
- slide=prs.slides.add_slide(prs.slide_layouts[6])
- txt(47,17,860,32,p['name']+'     /     '+p['topic']+'     /     '+badge,19,accent,True,p.get('discussion'))
- txt(946,17,300,32,f'{period}      {i+1:02} / {len(ps):02}',18,muted)
- txt(46,56,1180,45,p['headline'],32,ink,True)
- txt(47,107,1180,30,p['title'],18,muted,False,url)
+ slide=prs.slides.add_slide(prs.slide_layouts[0 if draft else 6])
+ txt(47,17,860,32,p['name'][:18]+'   /   '+p['topic'][:9]+'   /   '+badge,19,accent,True,p.get('discussion'))
+ txt(946,17,300,32,f'{period}   {i+1+bool(draft):02} / {len(ps)+bool(draft):02}',17,muted)
+ txt(46,56,1180,45,p['headline'],min(32,max(18,1115//max(1,len(p['headline'])))),ink,True)
+ title=textwrap.wrap(p['title'],width=110)
+ txt(47,98,1180,45,'\n'.join(title),17 if len(title)>1 else 18,muted,False,url)
  path=out/(p['id']+'.jpg');a,b=Image.open(path).size;scale=min(630/a,346/b)
  slide.shapes.add_picture(str(path),u(354-a*scale/2),u(332-b*scale/2),u(a*scale),u(b*scale)).click_action.hyperlink.address=src
  md+=['## '+p['name']+' · '+p['headline'],'',p['title'],'',('['+badge+']('+p['discussion']+')' if p['hot'] else badge),'']
  for key,label,y in [('problem','问题',153),('method','解决方案',314),('result','实验结果',477),('why','值得关注',516)]:
   x=47 if key=='why' else 704
-  lines=wrap(p[key]);assert len(lines)<=4
+  lines=wrap(p[key]);size=20
+  if len(lines)>4:
+   size=17;lines=textwrap.wrap(p[key],width=28)
+  assert len(lines)<=5, (key,p[key])
   txt(x,y,530,30,label,20,accent,True)
-  txt(x,y+35,545,len(lines)*27,'\n'.join(lines),20)
+  txt(x,y+35,545,len(lines)*(27 if size==20 else 22),'\n'.join(lines),size)
   md+=[f'**{label}**　'+p[key],'']
  txt(47,656,460,40,'Hugging Face 本期快照 · 点击查看社区讨论' if p['hot'] else '研究数据来自论文作者，未经独立复现。',17,accent,False,p.get('discussion'))
  for j,(k,v) in enumerate(p['links'].items()):txt([520,754,891,1040][j],656,201,40,k,18,accent,True,v)
  md+=[' · '.join(f'[{k}]({v})' for k,v in p['links'].items()),'']
+ if draft:
+  slide.notes_slide.notes_text_frame.text='模型选图说明：'+p['reason']+'\n待核对的模型引文：'+p['quote']+'\n'+src
+if draft:
+ for g in prs.slides[0].shapes:
+  if g.shape_type!=6:continue
+  for sh in g.shapes:
+   if sh.has_text_frame and sh.text.strip().isdigit():
+    target=prs.slides[int(sh.text.strip())-1]
+    for t in g.shapes:
+     if t.has_text_frame:t.click_action.target_slide=target
+    break
 prs.save(out/'papers.pptx')
 (out/'papers.md').write_text('\n'.join(md))
 points=[[403,139,137,71],[293,314,129,282],[415,409,129,397],[406,573,148,644],
@@ -74,6 +94,8 @@ def b64(file):return base64.b64encode(file.read_bytes()).decode()
 for p in ps:
  p['jpg']='data:image/jpeg;base64,'+b64(out/(p['id']+'.jpg'))
 app=Path('code/app.html').read_text().replace('__PERIOD__',period).replace('__POINTS__',json.dumps(points)).replace('__PAPERS__',json.dumps(ps,ensure_ascii=False).replace('<',r'\u003c')).replace('__FILES__',json.dumps({ext:b64(out/('papers.'+ext)) for ext in ['md','pptx']}))
+if draft:
+ app=app.replace('本周论文星球','本周论文星球 · 模型初稿').replace('实验结果来自论文作者，未经独立复现。','模型自动选图与解读，结果和裁图未经人工审核。')
 (out/'index.html').write_text(app)
 svg=['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" width="1160" height="680">
 <title>AI 论文观测站</title>
