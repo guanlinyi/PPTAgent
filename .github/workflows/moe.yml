@@ -1,0 +1,26 @@
+name: MoE inference for presentations
+on:
+  push:
+    branches: [experiment/autonomous-weekly]
+    paths: [.github/workflows/moe.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ['hf.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q2_K','hf.co/unsloth/Qwen3.5-35B-A3B-GGUF:UD-IQ2_M']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Measure inference
+        working-directory: weekly/experiments/2026-12-29_autonomous/code
+        run: |
+          source serve.sh
+          python bench.py || { tail -15 "$RUNNER_TEMP/server.log"; exit 1; }
