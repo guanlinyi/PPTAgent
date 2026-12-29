@@ -1,0 +1,65 @@
+{
+  "41291": {
+    "id": "2612.41291",
+    "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+    "githubRepo": "https://github.com/suyoumo/3DGameAgentBench",
+    "projectPage": "https://3dgameagentbench.github.io/",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "upvotes": 241,
+    "sha256": "bd1769dfbd470e5a06284aa0516fa1eec21ca351452ca5152bab36b8b35e6faa"
+  },
+  "39766": {
+    "id": "2612.39766",
+    "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+    "githubRepo": "https://github.com/TIGER-AI-Lab/WebsiteBench",
+    "projectPage": "https://website-bench.com/",
+    "publishedAt": "2026-12-23T00:00:00.000Z",
+    "upvotes": 237,
+    "sha256": "5dd6fa82f37175b17a12826a15e3e7331add86efd8a0af57e8b1ad26dc34c1f9"
+  },
+  "41450": {
+    "id": "2612.41450",
+    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+    "githubRepo": "https://github.com/AgentExams/RSIBench",
+    "projectPage": "https://rsigym.org/",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "upvotes": 193,
+    "sha256": "4debabd7dcf6d03922375e0946e1a71a85cf7846425586f0ad923b54c96efe7b"
+  },
+  "36899": {
+    "id": "2612.36899",
+    "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+    "githubRepo": "https://github.com/AMAP-ML/WorkX",
+    "projectPage": "https://workx-app.pages.dev",
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "upvotes": 101,
+    "sha256": "d51088a44582bdd0e222aec291032b600aa306b4cc7f14c7c4daf5a53e9ed135"
+  },
+  "37079": {
+    "id": "2612.37079",
+    "title": "Parallelizing Flows for One-Pass Action Generation",
+    "githubRepo": "https://github.com/ky-ji/OneFlow",
+    "projectPage": "https://ky-ji.github.io/oneflow/",
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "upvotes": 91,
+    "sha256": "c408f984921a979cb2266276180e896fff5be17c164a0d616046f7ae508b3b1b"
+  },
+  "41456": {
+    "id": "2612.41456",
+    "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+    "githubRepo": "https://github.com/H-EmbodVis/Uspace",
+    "projectPage": "https://h-embodvis.github.io/Uspace/",
+    "publishedAt": "2026-12-24T00:00:00.000Z",
+    "upvotes": 90,
+    "sha256": "d2aa58acb5012233614aff9b1d9e315cee85d34a245ae55031b41f7dd6bef46e"
+  },
+  "37744": {
+    "id": "2612.37744",
+    "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+    "githubRepo": "https://github.com/Transl9/Nested-MoE",
+    "projectPage": "https://transl9.github.io/Nested-MoE/",
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "upvotes": 44,
+    "sha256": "5874c806b2275830129680b1c988709b0f3ca2a22da70fe8509474d37fba10d8"
+  }
+}

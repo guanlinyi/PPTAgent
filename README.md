@@ -1,9 +1,35 @@
 # PPTAgent
 
-在 GitHub Actions 中生成 AI 热点前瞻周报。项目按固定版式生成 8 页幻灯片，使用 [PPT Master](https://github.com/hugohe3/ppt-master) 导出可编辑的 PowerPoint 并检查渲染效果。
+[![周报构建](https://github.com/guanlinyi/PPTAgent/actions/workflows/landscape.yml/badge.svg)](https://github.com/guanlinyi/PPTAgent/actions/workflows/landscape.yml) [![论文扫描](https://github.com/guanlinyi/PPTAgent/actions/workflows/atlas.yml/badge.svg)](https://github.com/guanlinyi/PPTAgent/actions/workflows/atlas.yml)
 
-在 [Actions](../../actions/workflows/weekly.yml) 选择 Run workflow。选择 `sample` 可免费复现样稿，选择 `live` 会调用付费的 OpenAI API 检索最近七个完整 UTC 日的 AI 动态。定时运行默认关闭。
+**AI 热点前瞻** · [生成或下载 10 页周报](https://github.com/guanlinyi/PPTAgent/actions/workflows/landscape.yml) · [精选论文索引](atlas/output/edition.md) · [图谱数据](atlas/input)
 
-从运行页面的 Artifacts 下载 PPTX、PDF、预览和来源清单。公开仓库的运行结果可被其他用户下载，请勿提交密钥或内部资料。
+[![AI 技术图谱，绿色节点标注精选论文的页码](atlas/output/atlas.svg)](atlas/output/edition.md)
 
-[配置和验证说明](weekly/README.md)
+打开最近一次成功运行，在 **Artifacts** 下载 PPTX、PDF 和预览图。登录 GitHub 后也可以点 **Run workflow** 重新生成。10 页版使用 PPT Master 和审阅过的论文原图位置，不调用付费模型。下载包保留 30 天。
+
+## 近七天论文雷达
+
+每周一从 [Hugging Face Daily Papers](https://huggingface.co/papers) 读取过去七个完整 UTC 日的论文并按首次发表日期过滤。候选按抓取时的票数排序，未经内容审核，不能直接代表技术趋势。上图仅在更新已审阅的选题数据后变化。
+
+<!-- radar -->
+**2026-12-22 至 2026-12-28** · 论文池 105 篇 · 标题关键词匹配，允许跨方向计数。
+
+| 关注方向 | 匹配论文数 | 高票候选（arXiv） |
+| --- | ---: | --- |
+| 推理与规划 | 6 | [2612.41456](https://arxiv.org/abs/2612.41456) · [2612.37545](https://arxiv.org/abs/2612.37545) · [2612.41432](https://arxiv.org/abs/2612.41432) |
+| 轨迹与预测 | 3 | [2612.38896](https://arxiv.org/abs/2612.38896) · [2612.37715](https://arxiv.org/abs/2612.37715) · [2612.37769](https://arxiv.org/abs/2612.37769) |
+| 语音与语言 | 13 | [2612.36998](https://arxiv.org/abs/2612.36998) · [2612.38888](https://arxiv.org/abs/2612.38888) · [2612.36623](https://arxiv.org/abs/2612.36623) |
+| 空间与视觉 | 12 | [2612.41291](https://arxiv.org/abs/2612.41291) · [2612.41456](https://arxiv.org/abs/2612.41456) · [2612.38897](https://arxiv.org/abs/2612.38897) |
+| 内容生成 | 8 | [2612.37079](https://arxiv.org/abs/2612.37079) · [2612.41443](https://arxiv.org/abs/2612.41443) · [2612.36757](https://arxiv.org/abs/2612.36757) |
+| 机器人 | 11 | [2612.37032](https://arxiv.org/abs/2612.37032) · [2612.38306](https://arxiv.org/abs/2612.38306) · [2612.37522](https://arxiv.org/abs/2612.37522) |
+| 编程与软件 | 6 | [2612.41291](https://arxiv.org/abs/2612.41291) · [2612.39766](https://arxiv.org/abs/2612.39766) · [2612.38632](https://arxiv.org/abs/2612.38632) |
+| 智能体 | 26 | [2612.41291](https://arxiv.org/abs/2612.41291) · [2612.39766](https://arxiv.org/abs/2612.39766) · [2612.37536](https://arxiv.org/abs/2612.37536) |
+<!-- /radar -->
+
+## 项目入口
+
+- [图谱与自动更新](atlas/README.md) · [本期实验](weekly/experiments/2026-12-29_landscape/README.md)
+- [旧版 8 页工作流](https://github.com/guanlinyi/PPTAgent/actions/workflows/weekly.yml) · [配置和验证](weekly/README.md)。sample 免费复现，live 需要付费 OpenAI API，定时运行默认关闭。
+
+公开仓库的运行产物可被其他用户下载，请勿提交密钥或内部资料。论文和插图权利归原作者，外发前请核对许可。
