@@ -1,0 +1,107 @@
+name: Autonomous AI presentation
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Quantized model for research and slide design
+        type: choice
+        options: [q35, q30-2507, 'qwen3.5:9b-q4_K_M']
+        default: q35
+permissions:
+  contents: read
+env:
+  EXP: weekly/experiments/2026-12-29_autonomous
+  MODEL: ${{ inputs.model }}
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      pages: ${{ steps.analyze.outputs.pages }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: analyze
+        env:
+          PLAN_ONLY: '1'
+        run: |
+          pip install beautifulsoup4
+          source "$EXP/code/serve.sh"
+          python -u "$EXP/code/research.py"
+          python -c "import json; print('pages='+str(list(range(1,len(json.load(open('$EXP/output/brief.json'))['pages'])+1))))" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: research
+          path: ${{ env.EXP }}/output
+  design:
+    needs: research
+    runs-on: ubuntu-24.04
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        page: ${{ fromJSON(needs.research.outputs.pages) }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: research
+          path: ${{ env.EXP }}/output
+      - name: Load PPT Master
+        run: |
+          git init -q "$RUNNER_TEMP/master"
+          git -C "$RUNNER_TEMP/master" remote add origin https://github.com/hugohe3/ppt-master.git
+          git -C "$RUNNER_TEMP/master" sparse-checkout set skills/ppt-master/scripts skills/ppt-master/workflows skills/ppt-master/references
+          git -C "$RUNNER_TEMP/master" fetch --depth=1 --filter=blob:none origin b2b44dfd7e3b2ac1b62cd722aec4236e9d4b8e4c
+          git -C "$RUNNER_TEMP/master" checkout -q FETCH_HEAD
+          python "$RUNNER_TEMP/master/skills/ppt-master/scripts/attribution_guard.py"
+      - name: Author slide
+        env:
+          PAGE: ${{ matrix.page }}
+        run: |
+          pip install beautifulsoup4
+          export M="$RUNNER_TEMP/master/skills/ppt-master"
+          source "$EXP/code/serve.sh"
+          python -u "$EXP/code/research.py"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: page-${{ matrix.page }}
+          path: ${{ env.EXP }}/output/page*.json
+  export:
+    needs: design
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install PPT Master 8.3 and Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-noto-cjk
+          python -m pip install python-pptx XlsxWriter PyYAML skia-pathops uharfbuzz PyMuPDF cairosvg numpy
+          git init -q "$RUNNER_TEMP/master"
+          git -C "$RUNNER_TEMP/master" remote add origin https://github.com/hugohe3/ppt-master.git
+          git -C "$RUNNER_TEMP/master" sparse-checkout set skills/ppt-master/scripts skills/ppt-master/workflows skills/ppt-master/references
+          git -C "$RUNNER_TEMP/master" fetch --depth=1 --filter=blob:none origin b2b44dfd7e3b2ac1b62cd722aec4236e9d4b8e4c
+          git -C "$RUNNER_TEMP/master" checkout -q FETCH_HEAD
+      - uses: actions/download-artifact@v7
+        with:
+          path: ${{ runner.temp }}/input
+          merge-multiple: true
+      - name: Convert model-authored layers and validate
+        run: |
+          export M="$RUNNER_TEMP/master/skills/ppt-master"
+          bash "$EXP/code/export.sh" "$RUNNER_TEMP/input" "$EXP/output"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ inputs.model == 'qwen3.5:9b-q4_K_M' && 'q9' || inputs.model }}-report
+          path: ${{ env.EXP }}/output/
+          if-no-files-found: error
