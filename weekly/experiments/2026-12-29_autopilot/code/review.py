@@ -17,9 +17,8 @@ def run():
  a=json.loads(res['message']['content'])
  a['quote']=sentences[a.pop('sentence')]
  hit=a['quote'] in p['summary']
- from decimal import Decimal
- vals=lambda s:[(Decimal(v.rstrip("%")),v.endswith("%")) for v in re.findall(r'(?<![A-Za-z0-9.])\d+(?:\.\d+)?%?',s)]
- grounded=set(vals(a['result']))<=set(vals(a['quote']))
+ from numbers_check import values
+ grounded=values(a['result'])<=values(a['quote'])
  report={'id':p['id'],'draft':{f:p[f] for f in fields+['quote']},'proposed':a,'literal_quote':hit,'values_in_quote_and_source':grounded,'model':res['model'],'duration':res['total_duration']/1e9}
  for f in fields:assert a[f].strip()
  if len(a['result'])<=100 and len(a['why'])<=95 and len(a['headline'])<=44 and grounded and hit:
